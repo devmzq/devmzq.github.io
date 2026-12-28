@@ -71,7 +71,7 @@
     <h2 id="games-heading" class="h3 mb-4">Games</h2>
 
     {#if games.length}
-      <div class="row row-cols-1 row-cols-md-2 g-3">
+      <div class="row row-cols-1 g-3">
         {#each games as game (game.title)}
           <div class="col">
             <article class="card h-100">
@@ -93,6 +93,27 @@
                   </div>
                 </div>
               </div>
+              {#if game.screenshots.length}
+                <!-- Focusable so keyboard users can scroll the strip. -->
+                <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+                <div
+                  class="d-flex gap-2 overflow-x-auto px-3 pb-3"
+                  role="region"
+                  aria-label="{game.title} screenshots"
+                  tabindex="0"
+                >
+                  {#each game.screenshots as shot (shot.src)}
+                    <img
+                      class="rounded-3 flex-shrink-0"
+                      src={shot.src}
+                      alt={shot.alt}
+                      width="180"
+                      height="320"
+                      loading="lazy"
+                    />
+                  {/each}
+                </div>
+              {/if}
             </article>
           </div>
         {/each}
