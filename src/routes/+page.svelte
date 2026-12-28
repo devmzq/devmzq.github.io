@@ -89,6 +89,7 @@
                       <span class="badge text-bg-secondary">Coming soon</span>
                     {/if}
                     <a class="small" href={game.privacyUrl}>Privacy policy</a>
+                    <a class="small" href={game.termsUrl}>Terms</a>
                   </div>
                 </div>
               </div>
