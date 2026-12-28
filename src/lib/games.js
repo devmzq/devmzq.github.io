@@ -1,13 +1,15 @@
 /**
  * Add a game by adding an object to this list. Put icons in static/games/.
+ * Leave playStoreUrl empty until the game is live; the card shows "Coming soon".
  *
- * {
- *   title: 'Game name',
- *   description: 'One sentence about the game.',
- *   icon: '/games/game-name.png',   // square, 256×256 or larger
- *   playStoreUrl: 'https://play.google.com/store/apps/details?id=your.package.name'
- * }
- *
- * @type {{ title: string, description: string, icon: string, playStoreUrl: string }[]}
+ * @type {{ title: string, description: string, icon: string, playStoreUrl: string, privacyUrl: string }[]}
  */
-export const games = [];
+export const games = [
+  {
+    title: 'Coming Through',
+    description: 'A one-button flying game: dodge snowmen, grab coins and unlock 30 characters.',
+    icon: '/games/coming-through.png',
+    playStoreUrl: '',
+    privacyUrl: '/privacy/coming-through'
+  }
+];

@@ -80,9 +80,16 @@
                 <div>
                   <h3 class="h6 card-title">{game.title}</h3>
                   <p class="card-text small text-body-secondary">{game.description}</p>
-                  <a class="btn btn-sm btn-outline-primary" href={game.playStoreUrl}>
-                    Get it on Google Play
-                  </a>
+                  <div class="d-flex flex-wrap align-items-center gap-3">
+                    {#if game.playStoreUrl}
+                      <a class="btn btn-sm btn-outline-primary" href={game.playStoreUrl}>
+                        Get it on Google Play
+                      </a>
+                    {:else}
+                      <span class="badge text-bg-secondary">Coming soon</span>
+                    {/if}
+                    <a class="small" href={game.privacyUrl}>Privacy policy</a>
+                  </div>
                 </div>
               </div>
             </article>
