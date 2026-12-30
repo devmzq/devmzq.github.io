@@ -24,7 +24,8 @@
  * @property {{ mp4: string, webm: string, poster: string,
  *   wide?: { mp4: string, webm: string, poster: string } }} [video] No sound. Portrait, plus an optional
  *   landscape version for wide screens.
- * @property {string[]} [cast] Character pictures, inside static/.
+ * @property {string[]} [cast] Character pictures, inside static/. Enlarge small pixel art first
+ *   (about 256 pixels high), so it stays sharp and can move smoothly.
  * @property {{ title: string, shots: { src: string, alt: string, width: number,
  *   height: number }[] }[]} [galleries] More screenshots, such as landscape and tablet.
  */

@@ -222,13 +222,15 @@ p {
     color: #231a3d;
   }
 
-  // A dark backing keeps the label readable on any part of the sunset.
+  // The same size as the button beside it. The dark backing keeps it readable on any picture.
   .status {
     display: inline-block;
-    padding: 0.35rem 0.9rem;
+    padding: 0.65rem 1.4rem;
+    border: 1px solid rgba(255, 255, 255, 0.4);
     border-radius: 99px;
     background: rgba(20, 10, 35, 0.55);
     color: #fff;
+    font-size: 1rem;
   }
 
   a:focus-visible {

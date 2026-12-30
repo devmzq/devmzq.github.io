@@ -15,7 +15,7 @@
   {#if app.cast}
     <div class="cast" aria-hidden="true">
       {#each app.cast as src (src)}
-        <img class="pixelated" {src} alt="" />
+        <img {src} alt="" />
       {/each}
     </div>
   {/if}
