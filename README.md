@@ -1,18 +1,24 @@
 # devmzq.github.io
 
-Developer website built with SvelteKit and Bootstrap.
+The website for devmzq's Android games and apps: <https://devmzq.github.io>.
+It also holds the privacy policies, terms and `app-ads.txt` that Google Play and AdMob need.
 
-```sh
-npm install
-npm run dev      # local preview
-npm run build    # static output in build/
-```
+Made with SvelteKit and Bootstrap. The result is plain HTML and CSS.
 
-- Name, email and Google Play link: `src/lib/site.js`
-- Home page text: `src/lib/content.js`
-- Games: `src/lib/games.js`, icons in `static/games/`
-- Privacy policies: one page per game in `src/routes/privacy/<game>/`, listed in `src/lib/policies.js`
-- AdMob: put your `app-ads.txt` in `static/`
+## Everyday commands
 
-Pushing to `main` deploys the site. In the repository, set
-Settings → Pages → Source to **GitHub Actions**.
+Run these in this folder.
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Preview the site while you edit. Open the address it prints. |
+| `npm run publish-site` | Build the site and get it ready to go online. |
+| `git push origin main gh-pages` | Put it online. |
+
+The first time on a new computer, run `npm install`.
+
+## Guides
+
+- [How it works](docs/how-it-works.md): the big picture and what each file is for.
+- [Common tasks](docs/common-tasks.md): add an app, release a game, change text, publish.
+- [Troubleshooting](docs/troubleshooting.md): problems that have happened before.

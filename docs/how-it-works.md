@@ -1,0 +1,86 @@
+# How it works
+
+## From your files to the live site
+
+You edit **source files**. A browser cannot show them as they are, so a **build** step turns
+them into ordinary web pages. GitHub Pages then serves those pages.
+
+```
+ main branch              build/ folder            gh-pages branch          devmzq.github.io
+ (source you edit)  --->  (finished pages)  --->   (finished pages)  --->   (what people see)
+                  npm run build            npm run publish-site       git push
+```
+
+`npm run publish-site` does the first two arrows. It builds, then commits the result to
+`gh-pages`. It does not push. Nothing changes online until you run `git push`.
+
+## The two branches
+
+| Branch | Holds | Do you edit it? |
+|---|---|---|
+| `main` | The source files and these guides | Yes |
+| `gh-pages` | Only the built site | No. The publish script writes it. |
+
+On GitHub, **Settings → Pages** must say **Deploy from a branch**, branch `gh-pages`,
+folder `/ (root)`.
+
+## Folder map
+
+```
+src/
+  lib/apps.js          every game and app: the file you will change most
+  lib/site.js          site name, web address, email, Google Play link
+  lib/content.js       the questions and answers on the home page
+  lib/Seo.svelte       page title and the preview shown when a link is shared
+  lib/StoreButton.svelte   "Get it on Google Play" or "Coming soon"
+  routes/              one folder per page (see below)
+  app.scss             the look: which parts of Bootstrap are used, plus a few extra rules
+  app.html             the outer HTML shared by every page
+static/                files copied to the site unchanged: images, app-ads.txt and so on
+scripts/publish.sh     what `npm run publish-site` runs
+vite.config.js         build settings
+```
+
+`build/`, `node_modules/` and `.svelte-kit/` are created by the tools. Never edit or commit them.
+
+## Pages
+
+A folder in `src/routes/` becomes a web address.
+
+| File | Address |
+|---|---|
+| `routes/+page.svelte` | `/` |
+| `routes/games/[slug]/+page.svelte` | `/games/coming-through` (any game with screenshots) |
+| `routes/privacy/+page.svelte` | `/privacy` |
+| `routes/privacy/coming-through/+page.svelte` | `/privacy/coming-through` |
+| `routes/terms/coming-through/+page.svelte` | `/terms/coming-through` |
+| `routes/404/+page.svelte` | shown for any address that does not exist |
+| `routes/sitemap.xml/+server.js` | `/sitemap.xml`, the page list for search engines |
+
+`routes/+layout.svelte` is the header and footer around every page.
+
+## Addresses that must keep working
+
+Google or your games point to these. Do not rename or remove them.
+
+| Address | Used by |
+|---|---|
+| `/privacy/coming-through` | Play Console and the game |
+| `/terms/coming-through` | Play Console |
+| `/privacy.html` | the list of policies |
+| `/app-ads.txt` | AdMob, to check that the ads are yours |
+| `/google91d66e2e5ee62ca1.html` | Google Search Console, to check that the site is yours |
+
+The last two live in `static/`.
+
+## Things to know
+
+- **Everything on the site is public**, including the name, address and phone number in the
+  terms page. It also stays in the Git history.
+- **No JavaScript runs on the pages** (`src/routes/+layout.js`). Keep it that way unless you
+  add something interactive.
+- **Dark mode is automatic.** It follows the visitor's device setting.
+- **A missing Bootstrap style** usually means its part is not listed in `src/app.scss`.
+- **The Actions workflow** (`.github/workflows/deploy.yml`) is another way to publish, which
+  is not in use. To switch to it, set Pages to **GitHub Actions** and add
+  `push: { branches: [main] }` under `on:`.

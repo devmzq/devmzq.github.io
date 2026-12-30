@@ -1,0 +1,112 @@
+# Common tasks
+
+Work on the `main` branch. Preview with `npm run dev`. When happy, [publish](#publish).
+
+## Mark a game or app as released
+
+In `src/lib/apps.js`, add its store link to the entry:
+
+```js
+playStoreUrl: 'https://play.google.com/store/apps/details?id=com.devmzq.comingthrough',
+```
+
+"Coming soon" turns into a Google Play button everywhere.
+
+## Add a game or app
+
+1. Put a square icon (about 192×192, PNG or SVG) in `static/games/` or `static/apps/`.
+2. Add an entry to the list in `src/lib/apps.js`:
+
+```js
+{
+  slug: 'my-app',
+  title: 'My App',
+  kind: 'app',
+  description: 'One sentence about what it does.',
+  icon: '/apps/my-app.png'
+}
+```
+
+Put a comma between entries. The **first** entry in the list is the big one at the top of
+the home page, so move an entry there to feature it.
+
+## Give a game its own page
+
+Add `screenshots` to its entry. It then gets a page at `/games/<slug>`.
+
+1. Shrink each portrait screenshot (9:16) to 540 pixels wide:
+
+```sh
+magick original.png -resize 540x -strip static/games/my-game-screenshots/1.png
+```
+
+   Create the folder first with `mkdir -p static/games/my-game-screenshots`.
+
+2. In the entry, add:
+
+```js
+screenshots: [
+  { src: '/games/my-game-screenshots/1.png', alt: 'What the picture shows' }
+]
+```
+
+Optional extras for the same entry: `logo` (a title image) and `features` (a list of short
+sentences). The featured game shows its first three screenshots on the home page.
+
+## Add a privacy policy
+
+1. Copy an existing page:
+
+```sh
+cp -r src/routes/privacy/coming-through src/routes/privacy/my-app
+```
+
+2. Edit `src/routes/privacy/my-app/+page.svelte`. Change the title, the date and **every
+   statement** so it matches what your app really does: what it collects, which ads or other
+   services it uses, and which permissions it asks for.
+3. In `src/lib/apps.js`, add `privacyUrl: '/privacy/my-app'` to the app's entry.
+
+The link, the list on `/privacy` and the sitemap update by themselves. Terms work the same
+way, with `src/routes/terms/` and `termsUrl`.
+
+## Change text, email or links
+
+| What | Where |
+|---|---|
+| Email, site name, Google Play developer page | `src/lib/site.js` |
+| Game and app names and descriptions | `src/lib/apps.js` |
+| Questions and answers | `src/lib/content.js` |
+| Other home page text | `src/routes/+page.svelte` |
+| Ad publisher line | `static/app-ads.txt` |
+
+If you change a privacy policy or terms page, change its effective date too. The Coming
+Through policy also exists in the game project (`gdx-coming-through/docs/privacy-policy.html`),
+so update both.
+
+## Change the preview image for shared links
+
+Replace `static/preview.png` with another 1200×630 image.
+
+## Publish
+
+1. Commit your changes:
+
+```sh
+git add -A
+git commit -m "Describe the change"
+```
+
+2. Build and prepare:
+
+```sh
+npm run publish-site
+```
+
+3. Put it online:
+
+```sh
+git push origin main gh-pages
+```
+
+4. Wait a minute or two, then open <https://devmzq.github.io>. If you see the old version,
+   reload with Ctrl+Shift+R.
