@@ -20,8 +20,12 @@
     can keep doing it.
   </p>
 
-  <h2 class="h5">Paid apps have no ads</h2>
+  <h2 class="h5">Pay once, no subscriptions</h2>
   <p>A paid app is a one-time purchase: you pay once, and it shows no ads.</p>
+  <p>
+    Where a free game or app offers to remove ads, that is a one-time purchase too. We have no
+    plans for subscriptions.
+  </p>
 
   <h2 class="h5">We value your experience</h2>
   <p>We will not flood you with ads. We aim to keep them from getting in your way.</p>
