@@ -56,7 +56,7 @@
   <footer class="rule py-4 small text-body-secondary">
     <div class="container page d-flex flex-wrap justify-content-between gap-3">
       <span>© {new Date().getFullYear()} {site.name}</span>
-      <span class="d-flex gap-3">
+      <span class="d-flex flex-wrap column-gap-3 row-gap-1 text-nowrap">
         {#each links as link (link.href)}
           <a class="text-reset" href={link.href}>{link.label}</a>
         {/each}

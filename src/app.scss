@@ -452,6 +452,18 @@ p {
   }
 }
 
+// The other games and apps: one column, two on wider screens. A grid, not Bootstrap's row,
+// whose wide gutter made phones scroll sideways.
+.app-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 3rem;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .icon {
   flex: none;
   border-radius: 23%;

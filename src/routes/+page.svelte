@@ -44,9 +44,9 @@
 <section id="games" class="section" aria-labelledby="games-heading">
   <div class="container page">
     <h2 id="games-heading" class="title mb-4 pb-md-2">More games and apps</h2>
-    <ul class="list-unstyled row row-cols-1 row-cols-md-2 gx-5 mb-0">
+    <ul class="list-unstyled app-grid mb-0">
       {#each others as app (app.slug)}
-        <li class="col">
+        <li>
           <article class="d-flex gap-3 py-4 h-100 rule">
             <img class="icon" src={app.icon} alt="" width="64" height="64" />
             <div>
