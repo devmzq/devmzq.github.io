@@ -33,7 +33,8 @@
   <button type="button" class="pause" aria-label="Pause video" hidden>
     <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
       <path class="icon-pause" d="M4 3h3v10H4zM9 3h3v10H9z" />
-      <path class="icon-play" d="M4 2.5v11l9-5.5z" />
+      <!-- A triangle looks centred when its centre of mass is, not its box. -->
+      <path class="icon-play" d="M5 2.5v11l9-5.5z" />
     </svg>
   </button>
 </div>
