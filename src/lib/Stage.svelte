@@ -8,7 +8,7 @@
   let { app, children } = $props();
 </script>
 
-<div class="stage" class:filmed={app.video}>
+<div class={['stage', { filmed: app.video }]}>
   {#if app.video}
     <Gameplay {app} />
   {/if}

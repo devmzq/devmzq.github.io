@@ -9,7 +9,8 @@
   const links = [
     { href: '/#games', label: 'Games & apps' },
     { href: '/#support', label: 'Support' },
-    { href: '/privacy', label: 'Privacy' }
+    { href: '/privacy', label: 'Privacy' },
+    { href: '/terms', label: 'Terms' }
   ];
 </script>
 
@@ -36,7 +37,7 @@
         </summary>
         <div class="menu-panel">
           <div class="container page">
-            {#each [...links, { href: '/terms', label: 'Terms' }] as link (link.href)}
+            {#each links as link (link.href)}
               <a href={link.href} aria-current={page.url.pathname === link.href ? 'page' : undefined}>
                 {link.label}
               </a>
@@ -55,7 +56,7 @@
     <div class="container page d-flex flex-wrap justify-content-between gap-3">
       <span>© {new Date().getFullYear()} {site.name}</span>
       <span class="d-flex gap-3">
-        {#each [...links, { href: '/terms', label: 'Terms' }] as link (link.href)}
+        {#each links as link (link.href)}
           <a class="text-reset" href={link.href}>{link.label}</a>
         {/each}
       </span>

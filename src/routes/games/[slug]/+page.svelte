@@ -82,8 +82,7 @@
       {#each gallery.shots as shot (shot.src)}
         <div class="col">
           <img
-            class="phone"
-            class:upright={shot.height > shot.width}
+            class={['phone', { upright: shot.height > shot.width }]}
             src={shot.src}
             alt={shot.alt}
             width={shot.width}
