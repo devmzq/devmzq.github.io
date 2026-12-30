@@ -51,6 +51,7 @@ A folder in `src/routes/` becomes a web address.
 | File | Address |
 |---|---|
 | `routes/+page.svelte` | `/` |
+| `routes/ads/+page.svelte` | `/ads` |
 | `routes/games/[slug]/+page.svelte` | `/games/coming-through` (any game with screenshots) |
 | `routes/privacy/+page.svelte` | `/privacy` |
 | `routes/privacy/coming-through/+page.svelte` | `/privacy/coming-through` |

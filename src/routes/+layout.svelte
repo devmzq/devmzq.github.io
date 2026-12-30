@@ -8,6 +8,7 @@
 
   const links = [
     { href: '/#games', label: 'Games & apps' },
+    { href: '/ads', label: 'Why ads' },
     { href: '/#support', label: 'Support' },
     { href: '/privacy', label: 'Privacy' },
     { href: '/terms', label: 'Terms' }

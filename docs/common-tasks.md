@@ -30,6 +30,8 @@ playStoreUrl: 'https://play.google.com/store/apps/details?id=com.devmzq.comingth
 Put a comma between entries. The **first** entry in the list is the big one at the top of
 the home page, so move an entry there to feature it.
 
+If a title shows ads, add `ads: true` to its entry. It is then listed on the `/ads` page.
+
 ## Give a game its own page
 
 Add `screenshots` to its entry. It then gets a page at `/games/<slug>`.
@@ -116,6 +118,7 @@ way, with `src/routes/terms/` and `termsUrl`.
 | Email, site name, Google Play developer page | `src/lib/site.js` |
 | Game and app names and descriptions | `src/lib/apps.js` |
 | Questions and answers | `src/lib/content.js` |
+| Why there are ads | `src/routes/ads/+page.svelte`, and the home page |
 | Headline and other home page text | `src/routes/+page.svelte` |
 | Colours and fonts | `src/app.scss` (see [The design](how-it-works.md#the-design)) |
 | Ad publisher line | `static/app-ads.txt` |

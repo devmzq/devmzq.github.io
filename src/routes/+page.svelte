@@ -69,6 +69,23 @@
   </div>
 </section>
 
+<section class="section rule" aria-labelledby="ads-heading">
+  <div class="container page">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <h2 id="ads-heading" class="title">Why there are ads</h2>
+      </div>
+      <div class="col-md-8">
+        <p class="lead">
+          Ads are how we earn money from our games and apps. That money helps us build them and
+          keep them working.
+        </p>
+        <p class="mb-0"><a href="/ads">More about our ads</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section rule" aria-labelledby="faq-heading">
   <div class="container page">
     <div class="row g-4">

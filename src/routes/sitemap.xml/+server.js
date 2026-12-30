@@ -7,6 +7,7 @@ export const prerender = true;
 export function GET() {
   const paths = [
     '/',
+    '/ads',
     '/privacy',
     '/terms',
     ...apps.filter((app) => app.screenshots).map((app) => `/games/${app.slug}`),

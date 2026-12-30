@@ -18,6 +18,7 @@
  * @property {string} [logo] Title image, inside static/.
  * @property {string} [preview] Picture for shared links to the game's page, 1200×630.
  * @property {string[]} [features]
+ * @property {boolean} [ads] Shows ads. It is then listed on /ads.
  * @property {string} [privacyUrl]
  * @property {string} [termsUrl]
  * @property {{ src: string, alt: string }[]} [screenshots] Portrait, 9:16.
@@ -94,6 +95,7 @@ export const apps = [
         ]
       }
     ],
+    ads: true,
     privacyUrl: '/privacy/coming-through',
     termsUrl: '/terms/coming-through',
     screenshots: [
@@ -113,6 +115,7 @@ export const apps = [
     kind: 'game',
     description: 'Swing the claw, grab the gold and reach each level’s goal.',
     icon: '/games/gold-miner.png',
+    ads: true,
     privacyUrl: '/privacy/gold-miner'
   },
   {

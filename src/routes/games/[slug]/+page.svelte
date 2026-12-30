@@ -63,6 +63,12 @@
   </section>
 {/if}
 
+{#if app.ads}
+  <p class="container page pt-4 mb-0 text-center text-body-secondary">
+    Ads help us build and maintain this game. <a href="/ads">Why there are ads</a>
+  </p>
+{/if}
+
 <div class="container page">
   <!-- Focusable so keyboard users can scroll the strip. -->
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
