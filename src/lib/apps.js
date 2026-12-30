@@ -16,6 +16,7 @@
  * @property {string} icon Path inside static/.
  * @property {string} [playStoreUrl]
  * @property {string} [logo] Title image, inside static/.
+ * @property {string} [preview] Picture for shared links to the game's page, 1200×630.
  * @property {string[]} [features]
  * @property {string} [privacyUrl]
  * @property {string} [termsUrl]
@@ -49,6 +50,7 @@ export const apps = [
     description: 'A one-button flying game: dodge snowmen, grab coins and unlock over 30 characters.',
     icon: '/games/coming-through.png',
     logo: '/games/coming-through-logo.png',
+    preview: '/games/coming-through-preview.png',
     features: [
       'One button: tap to fly, or hold in Copter',
       'Three modes: Adventure, Classic and Copter',

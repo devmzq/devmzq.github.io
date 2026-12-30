@@ -3,10 +3,9 @@
   import { page } from '$app/state';
   import { site } from '#lib/site.js';
 
-  let { title, description, noindex = false } = $props();
+  let { title, description, noindex = false, image = '/preview.png' } = $props();
 
   let url = $derived(site.url + page.url.pathname);
-  const image = `${site.url}/preview.png`;
 </script>
 
 <svelte:head>
@@ -22,7 +21,7 @@
   <meta property="og:site_name" content={site.name} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
-  <meta property="og:image" content={image} />
+  <meta property="og:image" content={site.url + image} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />

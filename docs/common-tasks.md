@@ -54,6 +54,9 @@ Optional extras for the same entry: `logo` (a title image) and `features` (a lis
 sentences). The featured game shows its first three screenshots on the home page, with the
 first one in front. A `logo` should read well on a dark purple background.
 
+For its own picture when a link to the page is shared, add `preview`: the path of a 1200×630
+image in `static/`. Without it, the site's `preview.png` is used.
+
 For landscape or tablet screenshots, add `galleries` to the entry. Each has a title and a list
 of pictures with their sizes:
 

@@ -6,9 +6,29 @@
 
   let { data } = $props();
   let app = $derived(data.app);
+
+  // Tells search engines what this page is about. "<" is escaped so no text can end the tag.
+  let details = $derived(
+    JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'VideoGame',
+      name: app.title,
+      description: app.description,
+      url: `${site.url}/games/${app.slug}`,
+      image: site.url + (app.preview ?? app.icon),
+      gamePlatform: 'Android',
+      operatingSystem: 'Android',
+      author: { '@type': 'Organization', name: site.name, url: site.url },
+      ...(app.playStoreUrl && { installUrl: app.playStoreUrl })
+    }).replaceAll('<', '\\u003c')
+  );
 </script>
 
-<Seo title="{app.title} · {site.name}" description={app.description} />
+<Seo title="{app.title} · {site.name}" description={app.description} image={app.preview} />
+
+<svelte:head>
+  {@html `<script type="application/ld+json">${details}</` + `script>`}
+</svelte:head>
 
 <div class="container page pt-4">
   <Stage {app}>
@@ -22,7 +42,28 @@
     <p>{app.description}</p>
     <StoreButton {app} />
   </Stage>
+</div>
 
+{#if app.features}
+  <section class="pt-5" aria-labelledby="features-heading">
+    <div class="container page">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h2 id="features-heading" class="title">What’s inside</h2>
+        </div>
+        <div class="col-md-8">
+          <ul class="lines">
+          {#each app.features as feature (feature)}
+            <li class="py-3">{feature}</li>
+          {/each}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+{/if}
+
+<div class="container page">
   <!-- Focusable so keyboard users can scroll the strip. -->
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div class="strip mt-5" role="region" aria-label="{app.title} screenshots" tabindex="0">
@@ -54,25 +95,6 @@
     </div>
   </section>
 {/each}
-
-{#if app.features}
-  <section class="section rule" aria-labelledby="features-heading">
-    <div class="container page">
-      <div class="row g-4">
-        <div class="col-md-4">
-          <h2 id="features-heading" class="title">What’s inside</h2>
-        </div>
-        <div class="col-md-8">
-          <ul class="lines">
-          {#each app.features as feature (feature)}
-            <li class="py-3">{feature}</li>
-          {/each}
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-{/if}
 
 {#if app.privacyUrl || app.termsUrl}
   <p class="container page d-flex justify-content-center gap-4 small pb-5">
