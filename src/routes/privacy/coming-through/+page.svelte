@@ -6,7 +6,7 @@
 
 <article class="container article py-5 text-break">
 <h1 class="h2 fw-semibold mb-3">Privacy Policy for Coming Through</h1>
-<p><strong>Effective date:</strong> December 28, 2026</p>
+<p><strong>Effective date:</strong> December 30, 2026</p>
 
 <p>Coming Through (the "Game") is a mobile game published by devmzq ("we", "us"). This policy explains what information is collected, used and shared when you play the Game, and what choices you have.</p>
 
@@ -31,10 +31,10 @@
 <p>This information may be used to show personalized or non-personalized ads, depending on your consent choices, your device settings and the law where you live. Learn more in <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. Where a consent message is shown, it identifies the advertising partners that may receive your data and links to their privacy information.</p>
 
 <h3 class="h6 mt-3">2.2 Data stored on your device</h3>
-<p>The Game saves your best scores, coins, unlocked and equipped characters, mission progress, settings, ad frequency counters and recent gameplay replay data on your device. We do not receive this data. Your device's backup feature may include this data in your own backup.</p>
+<p>The Game saves your best scores, coins, unlocked and equipped characters, mission progress, settings and ad frequency counters on your device. We do not receive this data. Your device's backup feature may include this data in your own backup.</p>
 
 <h3 class="h6 mt-3">2.3 Permissions and device features</h3>
-<p>The Game uses internet access to show ads, and may use vibration for in-game feedback. It does not request access to your contacts, camera, microphone, photos or precise location.</p>
+<p>The Game uses internet access to show ads. It does not request access to your contacts, camera, microphone, photos or precise location.</p>
 
 <h2 class="h5 mt-4">3. How information is used</h2>
 <ul>

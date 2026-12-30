@@ -111,7 +111,8 @@ export const apps = [
     title: 'Gold Miner',
     kind: 'game',
     description: 'Swing the claw, grab the gold and reach each level’s goal.',
-    icon: '/games/gold-miner.png'
+    icon: '/games/gold-miner.png',
+    privacyUrl: '/privacy/gold-miner'
   },
   {
     slug: 'document-scanner',
