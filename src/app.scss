@@ -188,11 +188,6 @@ p {
   }
 }
 
-// A stage with text only: extra room at the bottom for the sunset.
-.horizon {
-  padding-bottom: 8rem;
-}
-
 // Keeps pixel art sharp when it is scaled.
 .pixelated {
   image-rendering: pixelated;
@@ -209,20 +204,97 @@ p {
     0 1.5rem 3rem -1rem rgba(20, 10, 35, 0.55);
 }
 
-// Gameplay video and its pause button
-.gameplay {
+// The stage's layers: video, characters, text.
+.stage {
   position: relative;
+  isolation: isolate;
+  min-height: clamp(36rem, 82vh, 46rem);
+
+  .content {
+    position: relative;
+    padding-top: 3rem;
+    padding-bottom: 8rem;
+  }
 }
 
-video.phone {
+.backdrop video {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  background: #16121f;
+  background: #231a3d;
+  image-rendering: pixelated;
+}
+
+// Darkens the video behind the text only, so the play underneath stays clear.
+.filmed::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    rgba(20, 10, 35, 0.88) 0%,
+    rgba(20, 10, 35, 0.72) 45%,
+    rgba(20, 10, 35, 0) 68%
+  );
+  pointer-events: none;
+}
+
+// Characters: three down each side on wide screens, one row along the bottom on phones.
+.cast {
+  position: absolute;
+  inset: auto 0 4.5rem;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-end;
+  pointer-events: none;
+
+  img {
+    width: auto;
+    height: 2.5rem;
+    filter: drop-shadow(0 0.4rem 0.5rem rgba(10, 5, 20, 0.6));
+  }
+
+  @media (min-width: 768px) {
+    inset: 0;
+    display: block;
+
+    img {
+      position: absolute;
+      height: 4rem;
+    }
+
+    img:nth-child(1) { top: 9%; left: 6%; }
+    img:nth-child(2) { top: 34%; left: 14%; }
+    img:nth-child(3) { top: 56%; left: 5%; }
+    img:nth-child(4) { top: 12%; right: 8%; }
+    img:nth-child(5) { top: 36%; right: 15%; }
+    img:nth-child(6) { top: 58%; right: 6%; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    img {
+      animation: hover 3s ease-in-out infinite alternate;
+    }
+
+    img:nth-child(even) {
+      animation-delay: -1.5s;
+    }
+  }
+}
+
+@keyframes hover {
+  to {
+    translate: 0 -0.75rem;
+  }
 }
 
 .pause {
   position: absolute;
-  right: 0.5rem;
-  bottom: 0.5rem;
+  right: 1rem;
+  bottom: 1rem;
   display: grid;
   place-items: center;
   width: 2.25rem;
@@ -251,56 +323,6 @@ video.phone {
 
   .icon-pause {
     display: none;
-  }
-}
-
-.player {
-  max-width: 17rem;
-}
-
-// Three phones, the middle one in front.
-.phones {
-  display: grid;
-  grid-template-columns: 1fr 1.14fr 1fr;
-  gap: clamp(0.5rem, 2.5vw, 1.5rem);
-  align-items: end;
-  max-width: 40rem;
-  margin-inline: auto;
-
-  > :nth-child(odd) {
-    margin-bottom: -2.5rem;
-  }
-
-  // Small screens: a bigger middle phone, with the other two running off the edges.
-  @media (max-width: 575px) {
-    grid-template-columns: 1fr 1.5fr 1fr;
-    margin-inline: -2.25rem;
-
-    .phone {
-      border-radius: 0.6rem;
-      box-shadow: 0 0 0 0.2rem #16121f;
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    > * {
-      animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-    }
-
-    > :nth-child(2) {
-      animation-delay: 0.12s;
-    }
-
-    > :nth-child(3) {
-      animation-delay: 0.24s;
-    }
-  }
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(3rem);
   }
 }
 

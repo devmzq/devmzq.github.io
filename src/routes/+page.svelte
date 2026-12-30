@@ -1,15 +1,12 @@
 <script>
   import Seo from '#lib/Seo.svelte';
-  import Gameplay from '#lib/Gameplay.svelte';
+  import Stage from '#lib/Stage.svelte';
   import StoreButton from '#lib/StoreButton.svelte';
   import { site } from '#lib/site.js';
   import { apps } from '#lib/apps.js';
   import { faqs } from '#lib/content.js';
 
   const [featured, ...others] = apps;
-  // The middle screenshot sits in front, so the first one goes there.
-  const shots = featured.screenshots?.slice(0, 3) ?? [];
-  const phones = shots.length === 3 ? [shots[1], shots[0], shots[2]] : shots;
 </script>
 
 <Seo title="{site.name} · Android games and apps" description={site.tagline} />
@@ -20,7 +17,7 @@
 </div>
 
 <section class="container page" aria-labelledby="featured-heading">
-  <div class="stage px-3 px-sm-5 pt-5">
+  <Stage app={featured}>
     <h2 id="featured-heading" class="mb-4">
       {#if featured.logo}
         <img class="img-fluid pixelated" src={featured.logo} alt={featured.title} width="260" height="173" />
@@ -29,24 +26,13 @@
       {/if}
     </h2>
     <p>{featured.description}</p>
-    <div class="d-flex flex-wrap align-items-center justify-content-center gap-3 mb-5">
+    <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
       {#if featured.screenshots}
         <a class="button" href="/games/{featured.slug}">About the game</a>
       {/if}
       <StoreButton app={featured} />
     </div>
-    <div class="phones">
-      {#each phones as shot, i (shot.src)}
-        <div>
-          {#if i === 1 && featured.video}
-            <Gameplay app={featured} />
-          {:else}
-            <img class="phone" src={shot.src} alt={shot.alt} width="540" height="960" />
-          {/if}
-        </div>
-      {/each}
-    </div>
-  </div>
+  </Stage>
 </section>
 
 <section id="games" class="section" aria-labelledby="games-heading">

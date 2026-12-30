@@ -1,6 +1,6 @@
 <!--
-  A short, silent, looping gameplay video in a phone frame, with one pause button.
-  static/player.js runs the button.
+  A short, silent, looping gameplay video that fills the panel behind a game's title, with one
+  pause button. static/player.js runs the button.
 -->
 <script>
   let { app } = $props();
@@ -10,11 +10,8 @@
   <script src="/player.js" defer></script>
 </svelte:head>
 
-<div class="gameplay" data-player>
+<div class="backdrop" data-player>
   <video
-    class="phone"
-    width="540"
-    height="960"
     poster={app.video.poster}
     autoplay
     muted
@@ -24,6 +21,10 @@
     preload="metadata"
     aria-label="{app.title} gameplay"
   >
+    {#if app.video.wide}
+      <source src={app.video.wide.webm} type="video/webm" media="(min-width: 768px)" />
+      <source src={app.video.wide.mp4} type="video/mp4" media="(min-width: 768px)" />
+    {/if}
     <source src={app.video.webm} type="video/webm" />
     <source src={app.video.mp4} type="video/mp4" />
   </video>
