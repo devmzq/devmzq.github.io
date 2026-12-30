@@ -91,7 +91,7 @@ cp -r src/routes/privacy/coming-through src/routes/privacy/my-app
    services it uses, and which permissions it asks for.
 3. In `src/lib/apps.js`, add `privacyUrl: '/privacy/my-app'` to the app's entry.
 
-The link, the list on `/privacy` and the sitemap update by themselves. Terms work the same
+The link, the list on `/privacy` (or `/terms`) and the sitemap update by themselves. Terms work the same
 way, with `src/routes/terms/` and `termsUrl`.
 
 ## Change text, email or links

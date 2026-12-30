@@ -36,7 +36,7 @@
     <div class="container page d-flex flex-wrap justify-content-between gap-3">
       <span>© {new Date().getFullYear()} {site.name}</span>
       <span class="d-flex gap-3">
-        {#each links as link (link.href)}
+        {#each [...links, { href: '/terms', label: 'Terms' }] as link (link.href)}
           <a class="text-reset" href={link.href}>{link.label}</a>
         {/each}
       </span>

@@ -33,6 +33,12 @@
       <StoreButton app={featured} />
     </div>
   </Stage>
+  {#if featured.privacyUrl || featured.termsUrl}
+    <p class="d-flex justify-content-center gap-4 small mt-3 mb-0">
+      {#if featured.privacyUrl}<a href={featured.privacyUrl}>Privacy policy</a>{/if}
+      {#if featured.termsUrl}<a href={featured.termsUrl}>Terms of service</a>{/if}
+    </p>
+  {/if}
 </section>
 
 <section id="games" class="section" aria-labelledby="games-heading">

@@ -54,6 +54,7 @@ A folder in `src/routes/` becomes a web address.
 | `routes/games/[slug]/+page.svelte` | `/games/coming-through` (any game with screenshots) |
 | `routes/privacy/+page.svelte` | `/privacy` |
 | `routes/privacy/coming-through/+page.svelte` | `/privacy/coming-through` |
+| `routes/terms/+page.svelte` | `/terms` |
 | `routes/terms/coming-through/+page.svelte` | `/terms/coming-through` |
 | `routes/404/+page.svelte` | shown for any address that does not exist |
 | `routes/sitemap.xml/+server.js` | `/sitemap.xml`, the page list for search engines |

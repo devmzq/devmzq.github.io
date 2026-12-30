@@ -8,6 +8,7 @@ export function GET() {
   const paths = [
     '/',
     '/privacy',
+    '/terms',
     ...apps.filter((app) => app.screenshots).map((app) => `/games/${app.slug}`),
     ...apps.flatMap((app) => [app.privacyUrl, app.termsUrl]).filter(Boolean)
   ];
