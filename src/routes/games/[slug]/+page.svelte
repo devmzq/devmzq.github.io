@@ -76,7 +76,7 @@
 </div>
 
 {#each app.galleries ?? [] as gallery (gallery.title)}
-  <section class="container page pb-5" aria-label={gallery.title}>
+  <section class="container page pt-4 pb-5" aria-label={gallery.title}>
     <h2 class="title mb-4">{gallery.title}</h2>
     <div class="row row-cols-1 row-cols-sm-2 g-4 align-items-start justify-content-center">
       {#each gallery.shots as shot (shot.src)}
