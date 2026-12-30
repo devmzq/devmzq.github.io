@@ -11,7 +11,7 @@ export const faqs = [
   },
   {
     question: 'Do they work offline?',
-    answer: 'It depends on the title. Some features, such as ads, need an internet connection.'
+    answer: 'It depends on the title. Ads, and rewards for watching them, need an internet connection.'
   },
   {
     question: 'How do I report a bug?',
