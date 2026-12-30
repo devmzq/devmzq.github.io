@@ -24,9 +24,21 @@
  *   wide?: { mp4: string, webm: string, poster: string } }} [video] No sound. Portrait, plus an optional
  *   landscape version for wide screens.
  * @property {string[]} [cast] Character pictures, inside static/.
+ * @property {{ title: string, shots: { src: string, alt: string, width: number,
+ *   height: number }[] }[]} [galleries] More screenshots, such as landscape and tablet.
  */
 
 const shot = (file, alt) => ({ src: `/games/coming-through-screenshots/${file}.png`, alt });
+
+const wide = (file, alt, width, height) => ({
+  src: `/games/coming-through-wide-shots/${file}.png`,
+  alt,
+  width,
+  height
+});
+const phone = (file, alt) => wide(`phone-${file}`, alt, 912, 512);
+const tablet = (file, alt) => wide(`tablet-${file}`, alt, 1280, 768);
+const upright = (file, alt) => wide(`tablet-${file}`, alt, 768, 1152);
 
 /** @type {App[]} */
 export const apps = [
@@ -57,6 +69,28 @@ export const apps = [
     cast: ['santa-sleigh', 'dog', 'gingerbread', 'helicopter', 'dragon', 'snowman'].map(
       (name) => `/games/coming-through-art/${name}.png`
     ),
+    galleries: [
+      {
+        title: 'Landscape',
+        shots: [
+          phone('02-santa-gifts', 'Santa flying over a snowman on stacked presents'),
+          phone('03-coin-trail', 'A long trail of coins behind Santa’s sleigh'),
+          phone('05-night-coin-rush', 'A coin rush at night'),
+          phone('06-classic-gates', 'Flying between chimneys and ice in Classic'),
+          phone('07-copter', 'Copter mode, with ice above and presents below'),
+          phone('08-character-shop', 'The character shop')
+        ]
+      },
+      {
+        title: 'On a tablet',
+        shots: [
+          tablet('landscape-02-snowman-gifts', 'Ducks, coins and a snowman on a tablet'),
+          tablet('landscape-03-night-gifts', 'Night flight with presents on a tablet'),
+          upright('portrait-02-tree-gifts', 'A Christmas tree on stacked presents, tablet upright'),
+          upright('portrait-03-santa', 'Santa and a gift, tablet upright')
+        ]
+      }
+    ],
     privacyUrl: '/privacy/coming-through',
     termsUrl: '/terms/coming-through',
     screenshots: [

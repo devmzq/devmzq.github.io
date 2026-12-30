@@ -34,6 +34,27 @@
   </div>
 </div>
 
+{#each app.galleries ?? [] as gallery (gallery.title)}
+  <section class="container page pb-5" aria-label={gallery.title}>
+    <h2 class="title mb-4">{gallery.title}</h2>
+    <div class="row row-cols-1 row-cols-sm-2 g-4 align-items-start justify-content-center">
+      {#each gallery.shots as shot (shot.src)}
+        <div class="col">
+          <img
+            class="phone"
+            class:upright={shot.height > shot.width}
+            src={shot.src}
+            alt={shot.alt}
+            width={shot.width}
+            height={shot.height}
+            loading="lazy"
+          />
+        </div>
+      {/each}
+    </div>
+  </section>
+{/each}
+
 {#if app.features}
   <section class="section rule" aria-labelledby="features-heading">
     <div class="container page">

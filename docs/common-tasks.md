@@ -54,6 +54,18 @@ Optional extras for the same entry: `logo` (a title image) and `features` (a lis
 sentences). The featured game shows its first three screenshots on the home page, with the
 first one in front. A `logo` should read well on a dark purple background.
 
+For landscape or tablet screenshots, add `galleries` to the entry. Each has a title and a list
+of pictures with their sizes:
+
+```js
+galleries: [
+  {
+    title: 'Landscape',
+    shots: [{ src: '/games/my-game-wide/1.png', alt: 'What it shows', width: 912, height: 512 }]
+  }
+]
+```
+
 ## Add a gameplay video
 
 Record the game on your phone or computer, without sound. Then make a small portrait copy and a

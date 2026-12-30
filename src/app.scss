@@ -326,6 +326,12 @@ p {
   }
 }
 
+// A portrait picture in a two-column gallery would otherwise be very tall.
+.phone.upright {
+  max-width: 19rem;
+  margin-inline: auto;
+}
+
 // Screenshot strip on a game's own page
 .strip {
   display: flex;
