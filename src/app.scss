@@ -302,9 +302,9 @@ p {
 }
 
 @keyframes appear {
+  // Opacity only: growing the video would show its edges inside the panel.
   from {
     opacity: 0;
-    scale: 0.92;
   }
 }
 
