@@ -1,8 +1,8 @@
 name: Deploy to GitHub Pages
 
+# Not used at the moment: the site is published with `npm run publish-site`.
+# Runs only when started by hand from the Actions tab. See docs/how-it-works.md.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
