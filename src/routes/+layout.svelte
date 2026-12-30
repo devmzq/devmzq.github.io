@@ -1,4 +1,5 @@
 <script>
+  import { page } from '$app/state';
   import '@fontsource-variable/newsreader/wght.css';
   import '../app.scss';
   import { site } from '#lib/site.js';
@@ -19,7 +20,9 @@
       <a class="brand" href="/">{site.name}</a>
       <div class="d-flex gap-3 gap-sm-4">
         {#each links as link (link.href)}
-          <a href={link.href}>{link.label}</a>
+          <a href={link.href} aria-current={page.url.pathname === link.href ? 'page' : undefined}>
+            {link.label}
+          </a>
         {/each}
       </div>
     </nav>

@@ -9,17 +9,22 @@
 
 <Seo title="{app.title} · {site.name}" description={app.description} />
 
-<div class="container page text-center pt-5 pb-4">
-  <img class="icon" src={app.icon} alt="" width="88" height="88" />
-  <h1 class="display mt-4 mb-3">{app.title}</h1>
-  <p class="lead text-body-secondary mx-auto mb-4" style="max-width: 32rem">{app.description}</p>
-  <StoreButton {app} />
-</div>
+<div class="container page pt-4">
+  <div class="stage horizon px-3 px-sm-5 pt-5">
+    <h1 class="title mb-4">
+      {#if app.logo}
+        <img class="img-fluid pixelated" src={app.logo} alt={app.title} width="300" height="200" />
+      {:else}
+        {app.title}
+      {/if}
+    </h1>
+    <p>{app.description}</p>
+    <StoreButton {app} />
+  </div>
 
-<div class="container page">
   <!-- Focusable so keyboard users can scroll the strip. -->
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-  <div class="strip" role="region" aria-label="{app.title} screenshots" tabindex="0">
+  <div class="strip mt-5" role="region" aria-label="{app.title} screenshots" tabindex="0">
     {#each app.screenshots as shot (shot.src)}
       <div>
         <img class="phone" src={shot.src} alt={shot.alt} width="540" height="960" />

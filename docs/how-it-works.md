@@ -34,7 +34,7 @@ src/
   lib/Seo.svelte       page title and the preview shown when a link is shared
   lib/StoreButton.svelte   "Get it on Google Play" or "Coming soon"
   routes/              one folder per page (see below)
-  app.scss             the look: which parts of Bootstrap are used, plus a few extra rules
+  app.scss             the look: colours, type, spacing and the phone frames
   app.html             the outer HTML shared by every page
 static/                files copied to the site unchanged: images, app-ads.txt and so on
 scripts/publish.sh     what `npm run publish-site` runs
@@ -72,6 +72,22 @@ Google or your games point to these. Do not rename or remove them.
 | `/google91d66e2e5ee62ca1.html` | Google Search Console, to check that the site is yours |
 
 The last two live in `static/`.
+
+## The design
+
+Calm and minimal, with one bright spot: the featured game.
+
+| What | Choice | Where to change it |
+|---|---|---|
+| Colours | Warm white and charcoal, one clay colour for links | top of `src/app.scss`, light then dark |
+| Headlines | Newsreader, a serif font stored in the site itself | `--serif` in `src/app.scss` |
+| Other text | The visitor's system font | `$font-family-sans-serif` in `src/app.scss` |
+| Buttons | Dark pills (`class="button"`) | `.button` in `src/app.scss` |
+| Lists | Thin lines instead of boxes (`class="lines"` or `"rule"`) | `src/app.scss` |
+| The sunset | Only behind the featured game (`class="stage"`) | `.stage` in `src/app.scss` |
+
+The sunset colours come from Coming Through's own sky. If you feature another title, change
+them to suit it. No fonts or files are loaded from other companies' servers.
 
 ## Things to know
 

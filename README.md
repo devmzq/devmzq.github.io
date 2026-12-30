@@ -3,7 +3,7 @@
 The website for devmzq's Android games and apps: <https://devmzq.github.io>.
 It also holds the privacy policies, terms and `app-ads.txt` that Google Play and AdMob need.
 
-Made with SvelteKit and Bootstrap. The result is plain HTML and CSS.
+Made with SvelteKit, using Bootstrap for the layout. The result is plain HTML and CSS.
 
 ## Everyday commands
 

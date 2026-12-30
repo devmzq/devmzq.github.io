@@ -22,7 +22,7 @@
   <div class="stage px-3 px-sm-5 pt-5">
     <h2 id="featured-heading" class="mb-4">
       {#if featured.logo}
-        <img class="img-fluid pixelated" src={featured.logo} alt={featured.title} width="260" />
+        <img class="img-fluid pixelated" src={featured.logo} alt={featured.title} width="260" height="173" />
       {:else}
         {featured.title}
       {/if}

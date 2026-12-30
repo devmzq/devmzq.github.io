@@ -51,7 +51,8 @@ screenshots: [
 ```
 
 Optional extras for the same entry: `logo` (a title image) and `features` (a list of short
-sentences). The featured game shows its first three screenshots on the home page.
+sentences). The featured game shows its first three screenshots on the home page, with the
+first one in front. A `logo` should read well on a dark purple background.
 
 ## Add a privacy policy
 
@@ -76,7 +77,8 @@ way, with `src/routes/terms/` and `termsUrl`.
 | Email, site name, Google Play developer page | `src/lib/site.js` |
 | Game and app names and descriptions | `src/lib/apps.js` |
 | Questions and answers | `src/lib/content.js` |
-| Other home page text | `src/routes/+page.svelte` |
+| Headline and other home page text | `src/routes/+page.svelte` |
+| Colours and fonts | `src/app.scss` (see [The design](how-it-works.md#the-design)) |
 | Ad publisher line | `static/app-ads.txt` |
 
 If you change a privacy policy or terms page, change its effective date too. The Coming
