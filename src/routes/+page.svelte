@@ -1,5 +1,6 @@
 <script>
   import Seo from '#lib/Seo.svelte';
+  import Gameplay from '#lib/Gameplay.svelte';
   import StoreButton from '#lib/StoreButton.svelte';
   import { site } from '#lib/site.js';
   import { apps } from '#lib/apps.js';
@@ -35,9 +36,13 @@
       <StoreButton app={featured} />
     </div>
     <div class="phones">
-      {#each phones as shot (shot.src)}
+      {#each phones as shot, i (shot.src)}
         <div>
-          <img class="phone" src={shot.src} alt={shot.alt} width="540" height="960" />
+          {#if i === 1 && featured.video}
+            <Gameplay app={featured} />
+          {:else}
+            <img class="phone" src={shot.src} alt={shot.alt} width="540" height="960" />
+          {/if}
         </div>
       {/each}
     </div>

@@ -1,5 +1,6 @@
 <script>
   import Seo from '#lib/Seo.svelte';
+  import Gameplay from '#lib/Gameplay.svelte';
   import StoreButton from '#lib/StoreButton.svelte';
   import { site } from '#lib/site.js';
 
@@ -10,7 +11,7 @@
 <Seo title="{app.title} · {site.name}" description={app.description} />
 
 <div class="container page pt-4">
-  <div class="stage horizon px-3 px-sm-5 pt-5">
+  <div class="stage px-3 px-sm-5 pt-5" class:horizon={!app.video}>
     <h1 class="title mb-4">
       {#if app.logo}
         <img class="img-fluid pixelated" src={app.logo} alt={app.title} width="300" height="200" />
@@ -20,6 +21,11 @@
     </h1>
     <p>{app.description}</p>
     <StoreButton {app} />
+    {#if app.video}
+      <div class="player mx-auto py-5">
+        <Gameplay {app} />
+      </div>
+    {/if}
   </div>
 
   <!-- Focusable so keyboard users can scroll the strip. -->

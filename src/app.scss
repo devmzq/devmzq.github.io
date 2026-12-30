@@ -209,6 +209,30 @@ p {
     0 1.5rem 3rem -1rem rgba(20, 10, 35, 0.55);
 }
 
+// Gameplay video, with a still picture for visitors who prefer less motion.
+video.phone {
+  object-fit: cover;
+  background: #16121f;
+}
+
+.still {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moving {
+    display: none !important;
+  }
+
+  .still {
+    display: block !important;
+  }
+}
+
+.player {
+  max-width: 17rem;
+}
+
 // Three phones, the middle one in front.
 .phones {
   display: grid;

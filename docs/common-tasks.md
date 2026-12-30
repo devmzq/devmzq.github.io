@@ -54,6 +54,27 @@ Optional extras for the same entry: `logo` (a title image) and `features` (a lis
 sentences). The featured game shows its first three screenshots on the home page, with the
 first one in front. A `logo` should read well on a dark purple background.
 
+## Add a gameplay video
+
+Record the game on your phone or computer, without sound. Then make a small portrait copy and a
+still picture from it:
+
+```sh
+ffmpeg -i recording.mp4 -t 18 -an -vf "scale=540:960:flags=neighbor,fps=30" -c:v libvpx-vp9 -crf 34 -b:v 0 static/games/my-game-gameplay.webm
+ffmpeg -i recording.mp4 -t 18 -an -vf "scale=540:960:flags=neighbor,fps=30" -c:v libopenh264 -b:v 1200k -pix_fmt yuv420p -movflags +faststart static/games/my-game-gameplay.mp4
+ffmpeg -ss 4 -i static/games/my-game-gameplay.webm -frames:v 1 static/games/my-game-gameplay.jpg
+```
+
+Keep each file under about 3 MB. In the game's entry in `src/lib/apps.js`, add:
+
+```js
+video: {
+  mp4: '/games/my-game-gameplay.mp4',
+  webm: '/games/my-game-gameplay.webm',
+  poster: '/games/my-game-gameplay.jpg'
+}
+```
+
 ## Add a privacy policy
 
 1. Copy an existing page:

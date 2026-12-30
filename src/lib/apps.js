@@ -4,6 +4,7 @@
  * - The first entry is the big one at the top of the home page.
  * - Leave `playStoreUrl` out until the title is live; it then shows "Coming soon".
  * - A game with `screenshots` gets its own page at /games/<slug>.
+ * - A `video` of gameplay takes the middle phone on the home page and the game's page.
  * - An entry with `privacyUrl` is listed on /privacy.
  *
  * @typedef {object} App
@@ -18,6 +19,7 @@
  * @property {string} [privacyUrl]
  * @property {string} [termsUrl]
  * @property {{ src: string, alt: string }[]} [screenshots] Portrait, 9:16.
+ * @property {{ mp4: string, webm: string, poster: string }} [video] Portrait, 9:16, no sound.
  */
 
 const shot = (file, alt) => ({ src: `/games/coming-through-screenshots/${file}.png`, alt });
@@ -38,6 +40,11 @@ export const apps = [
       'Daily missions',
       'Play in portrait or landscape on your phone'
     ],
+    video: {
+      mp4: '/games/coming-through-gameplay.mp4',
+      webm: '/games/coming-through-gameplay.webm',
+      poster: '/games/coming-through-gameplay.jpg'
+    },
     privacyUrl: '/privacy/coming-through',
     termsUrl: '/terms/coming-through',
     screenshots: [
