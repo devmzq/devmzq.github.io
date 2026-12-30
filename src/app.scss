@@ -326,9 +326,11 @@ p {
   @media (prefers-reduced-motion: no-preference) {
     img {
       --wait: 0s;
+      // Its own layer, so it can sit between pixels. Without this, slow pixel art moves in steps.
+      will-change: transform;
       animation:
         appear 0.8s ease-out var(--wait) backwards,
-        hover 3s ease-in-out calc(var(--wait) + 0.8s) infinite alternate;
+        hover 3s cubic-bezier(0.37, 0, 0.63, 1) calc(var(--wait) + 0.8s) infinite alternate;
     }
 
     img:nth-child(even) {
@@ -356,9 +358,29 @@ p {
   }
 }
 
+// A 3D transform keeps the movement on the graphics chip.
 @keyframes hover {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
   to {
-    translate: 0 -0.75rem;
+    transform: translate3d(0, -0.75rem, 0);
+  }
+}
+
+// The small-screen menu and the answers ease in when opened.
+@media (prefers-reduced-motion: no-preference) {
+  .menu[open] .menu-panel,
+  .faq [open] p {
+    animation: unfold 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: translateY(-0.4rem);
   }
 }
 
