@@ -95,8 +95,9 @@ them to suit it. No fonts or files are loaded from other companies' servers.
 
 - **Everything on the site is public**, including the name, address and phone number in the
   terms page. It also stays in the Git history.
-- **The pages are plain HTML.** The only script is `static/player.js`, for the pause button on
-  gameplay videos. Without it, visitors get the browser's own video controls.
+- **The pages are plain HTML** with two small scripts. `static/player.js` runs the pause button
+  on gameplay videos; without it, visitors get the browser's own controls. `static/menu.js`
+  closes the small-screen menu after a tap; the menu opens without it.
 - **Dark mode is automatic.** It follows the visitor's device setting.
 - **A missing Bootstrap style** usually means its part is not listed in `src/app.scss`.
 - **The Actions workflow** (`.github/workflows/deploy.yml`) is another way to publish, which

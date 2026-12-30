@@ -7,7 +7,7 @@
   let { children } = $props();
 
   const links = [
-    { href: '/#games', label: 'Games', more: ' & apps' },
+    { href: '/#games', label: 'Games & apps' },
     { href: '/#support', label: 'Support' },
     { href: '/privacy', label: 'Privacy' }
   ];
@@ -18,13 +18,32 @@
   <header class="topbar">
     <nav class="container page d-flex justify-content-between align-items-center gap-4 py-3" aria-label="Main">
       <a class="brand" href="/">{site.name}</a>
-      <div class="d-flex gap-3 gap-sm-4">
+      <!-- Wide screens: links in a row. -->
+      <div class="d-none d-sm-flex gap-4">
         {#each links as link (link.href)}
           <a href={link.href} aria-current={page.url.pathname === link.href ? 'page' : undefined}>
-            {link.label}{#if link.more}<span class="d-none d-sm-inline">{link.more}</span>{/if}
+            {link.label}
           </a>
         {/each}
       </div>
+      <!-- Small screens: the same links behind a menu button. static/menu.js closes it. -->
+      <details class="menu d-sm-none">
+        <summary aria-label="Menu">
+          <svg viewBox="0 0 20 20" width="20" height="20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path class="bars" d="M3 6h14M3 10h14M3 14h14" />
+            <path class="cross" d="M5 5l10 10M15 5L5 15" />
+          </svg>
+        </summary>
+        <div class="menu-panel">
+          <div class="container page">
+            {#each [...links, { href: '/terms', label: 'Terms' }] as link (link.href)}
+              <a href={link.href} aria-current={page.url.pathname === link.href ? 'page' : undefined}>
+                {link.label}
+              </a>
+            {/each}
+          </div>
+        </div>
+      </details>
     </nav>
   </header>
 
@@ -37,7 +56,7 @@
       <span>© {new Date().getFullYear()} {site.name}</span>
       <span class="d-flex gap-3">
         {#each [...links, { href: '/terms', label: 'Terms' }] as link (link.href)}
-          <a class="text-reset" href={link.href}>{link.label}{link.more}</a>
+          <a class="text-reset" href={link.href}>{link.label}</a>
         {/each}
       </span>
     </div>
