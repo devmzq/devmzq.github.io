@@ -33,6 +33,7 @@ src/
   lib/content.js       the questions and answers on the home page
   lib/Seo.svelte       page title and the preview shown when a link is shared
   lib/StoreButton.svelte   "Get it on Google Play" or "Coming soon"
+  lib/Gameplay.svelte      the gameplay video and its pause button
   routes/              one folder per page (see below)
   app.scss             the look: colours, type, spacing and the phone frames
   app.html             the outer HTML shared by every page
@@ -93,8 +94,8 @@ them to suit it. No fonts or files are loaded from other companies' servers.
 
 - **Everything on the site is public**, including the name, address and phone number in the
   terms page. It also stays in the Git history.
-- **No JavaScript runs on the pages** (`src/routes/+layout.js`). Keep it that way unless you
-  add something interactive.
+- **The pages are plain HTML.** The only script is `static/player.js`, for the pause button on
+  gameplay videos. Without it, visitors get the browser's own video controls.
 - **Dark mode is automatic.** It follows the visitor's device setting.
 - **A missing Bootstrap style** usually means its part is not listed in `src/app.scss`.
 - **The Actions workflow** (`.github/workflows/deploy.yml`) is another way to publish, which
