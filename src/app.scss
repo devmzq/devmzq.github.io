@@ -6,6 +6,7 @@ $color-mode-type: media-query;
 $font-family-sans-serif: (-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Noto Sans', sans-serif);
 $headings-font-weight: 500;
 $link-decoration: none;
+$lead-font-weight: 400;
 
 @import 'bootstrap/scss/functions';
 @import 'bootstrap/scss/variables';
@@ -326,16 +327,25 @@ p {
   text-decoration: underline;
 }
 
+// The pages write <h1 class="h2">, <h2 class="h5"> and <h3 class="h6">. Match those names.
 .article h1 {
-  font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
   margin-bottom: 1.5rem;
+  font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
 }
 
-.article h2 {
+.article .h5 {
   margin-top: 3rem !important;
-  font-size: 1.5rem !important;
+  font-size: 1.5rem;
 }
 
-.article h3 {
-  font-size: 1.15rem !important;
+.article .h6 {
+  font-size: 1.15rem;
+}
+
+// Printing a policy: just the text.
+@media print {
+  .topbar,
+  footer {
+    display: none !important;
+  }
 }
