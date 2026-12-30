@@ -274,14 +274,37 @@ p {
     img:nth-child(6) { top: 58%; right: 6%; }
   }
 
+  // Each character fades in after the one before, then starts to float.
   @media (prefers-reduced-motion: no-preference) {
     img {
-      animation: hover 3s ease-in-out infinite alternate;
+      --wait: 0s;
+      animation:
+        appear 0.8s ease-out var(--wait) backwards,
+        hover 3s ease-in-out calc(var(--wait) + 0.8s) infinite alternate;
     }
 
     img:nth-child(even) {
-      animation-delay: -1.5s;
+      animation-duration: 0.8s, 3.7s;
     }
+
+    @for $i from 2 through 6 {
+      img:nth-child(#{$i}) {
+        --wait: #{($i - 1) * 0.15}s;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .backdrop video {
+    animation: appear 1s ease-out backwards;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    scale: 0.92;
   }
 }
 

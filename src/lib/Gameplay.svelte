@@ -12,7 +12,7 @@
 
 <div class="backdrop" data-player>
   <video
-    poster={app.video.poster}
+    data-poster={app.video.poster}
     data-wide-poster={app.video.wide?.poster}
     autoplay
     muted

@@ -11,9 +11,9 @@ for (const player of document.querySelectorAll('[data-player]')) {
   const toggle = () => (video.paused ? video.play() : video.pause());
 
   // The same width as the <source media> rules, so the still picture matches the video.
-  if (video.dataset.widePoster && matchMedia('(min-width: 768px)').matches) {
-    video.poster = video.dataset.widePoster;
-  }
+  // Set here, not in the page, so that the wrong one never flashes up first.
+  const wide = video.dataset.widePoster && matchMedia('(min-width: 768px)').matches;
+  video.poster = wide ? video.dataset.widePoster : video.dataset.poster;
 
   video.controls = false;
   button.hidden = false;
