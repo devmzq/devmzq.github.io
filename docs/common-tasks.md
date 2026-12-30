@@ -65,6 +65,9 @@ ffmpeg -i recording.mp4 -t 18 -an -vf "scale=540:960:flags=neighbor,fps=30" -c:v
 ffmpeg -ss 4 -i static/games/my-game-gameplay.webm -frames:v 1 static/games/my-game-gameplay.jpg
 ```
 
+The game's title and buttons are shown on top of the video. For wide screens you can add a
+1280×720 version the same way, under `video.wide` with its own `mp4`, `webm` and `poster`.
+
 Keep each file under about 3 MB. In the game's entry in `src/lib/apps.js`, add:
 
 ```js

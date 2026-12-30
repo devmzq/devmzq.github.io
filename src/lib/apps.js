@@ -21,7 +21,7 @@
  * @property {string} [termsUrl]
  * @property {{ src: string, alt: string }[]} [screenshots] Portrait, 9:16.
  * @property {{ mp4: string, webm: string, poster: string,
- *   wide?: { mp4: string, webm: string } }} [video] No sound. Portrait, plus an optional
+ *   wide?: { mp4: string, webm: string, poster: string } }} [video] No sound. Portrait, plus an optional
  *   landscape version for wide screens.
  * @property {string[]} [cast] Character pictures, inside static/.
  */
@@ -47,7 +47,12 @@ export const apps = [
     video: {
       mp4: '/games/coming-through-gameplay.mp4',
       webm: '/games/coming-through-gameplay.webm',
-      poster: '/games/coming-through-gameplay.jpg'
+      poster: '/games/coming-through-gameplay.jpg',
+      wide: {
+        mp4: '/games/coming-through-wide.mp4',
+        webm: '/games/coming-through-wide.webm',
+        poster: '/games/coming-through-wide.jpg'
+      }
     },
     cast: ['santa-sleigh', 'dog', 'gingerbread', 'helicopter', 'dragon', 'snowman'].map(
       (name) => `/games/coming-through-art/${name}.png`
