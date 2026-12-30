@@ -81,7 +81,14 @@ way, with `src/routes/terms/` and `termsUrl`.
 | Colours and fonts | `src/app.scss` (see [The design](how-it-works.md#the-design)) |
 | Ad publisher line | `static/app-ads.txt` |
 
-If you change a privacy policy or terms page, change its effective date too. The Coming
+If you change a privacy policy or terms page, change its effective date too, then approve the
+new wording, or publishing will stop:
+
+```sh
+bash scripts/check-legal.sh --approve
+```
+
+Do the same after adding a new policy or terms page. The Coming
 Through policy also exists in the game project (`gdx-coming-through/docs/privacy-policy.html`),
 so update both.
 

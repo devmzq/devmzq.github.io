@@ -16,6 +16,7 @@ if [ -n "$(git status --porcelain)" ]; then
   exit 1
 fi
 
+bash scripts/check-legal.sh
 npm run build
 
 # Work in a temporary copy of gh-pages, so this folder stays on main.

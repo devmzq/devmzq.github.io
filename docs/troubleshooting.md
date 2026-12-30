@@ -25,6 +25,7 @@ Pages is set to the `main` branch, which holds source files only. Change it to `
 |---|---|
 | Switch to the main branch first | `git switch main` |
 | There are uncommitted changes | Commit them, then run it again |
+| A privacy policy or terms page changed | If you did not mean to, undo it. If you did, see [Change text](common-tasks.md#change-text-email-or-links). |
 | gh-pages is behind origin/gh-pages | `git fetch && git branch -f gh-pages origin/gh-pages` |
 | `'gh-pages' is already used by worktree` | Another folder or window has `gh-pages` open. Switch it back to `main`. |
 
