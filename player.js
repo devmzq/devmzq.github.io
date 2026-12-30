@@ -18,7 +18,6 @@ for (const player of document.querySelectorAll('[data-player]')) {
   video.controls = false;
   button.hidden = false;
   button.addEventListener('click', toggle);
-  video.addEventListener('click', toggle);
   video.addEventListener('play', update);
   video.addEventListener('pause', update);
 
