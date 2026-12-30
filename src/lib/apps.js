@@ -1,0 +1,82 @@
+/**
+ * Every game and app on the site. See docs/common-tasks.md.
+ *
+ * - The first entry is the big one at the top of the home page.
+ * - Leave `playStoreUrl` out until the title is live; it then shows "Coming soon".
+ * - A game with `screenshots` gets its own page at /games/<slug>.
+ * - An entry with `privacyUrl` is listed on /privacy.
+ *
+ * @typedef {object} App
+ * @property {string} slug Lower-case name used in web addresses.
+ * @property {string} title
+ * @property {'game' | 'app'} kind
+ * @property {string} description One sentence.
+ * @property {string} icon Path inside static/.
+ * @property {string} [playStoreUrl]
+ * @property {string} [logo] Title image, inside static/.
+ * @property {string[]} [features]
+ * @property {string} [privacyUrl]
+ * @property {string} [termsUrl]
+ * @property {{ src: string, alt: string }[]} [screenshots] Portrait, 9:16.
+ */
+
+const shot = (file, alt) => ({ src: `/games/coming-through-screenshots/${file}.png`, alt });
+
+/** @type {App[]} */
+export const apps = [
+  {
+    slug: 'coming-through',
+    title: 'Coming Through',
+    kind: 'game',
+    description: 'A one-button flying game: dodge snowmen, grab coins and unlock 30 characters.',
+    icon: '/games/coming-through.png',
+    logo: '/games/coming-through-logo.png',
+    features: [
+      'One button: tap to fly',
+      'Three modes: Adventure, Classic and Copter',
+      '30 characters to unlock with coins',
+      'Daily missions',
+      'Play in portrait or landscape'
+    ],
+    privacyUrl: '/privacy/coming-through',
+    termsUrl: '/terms/coming-through',
+    screenshots: [
+      shot('1-santa', 'Flying towards Santa’s sleigh and a trail of coins'),
+      shot('2-classic-gates', 'Flying between ice and chimney gates'),
+      shot('3-copter', 'A helicopter flying over stacked presents'),
+      shot('4-coin-rush', 'Collecting a block of coins during a timed coin rush'),
+      shot('5-night-obstacles', 'Dodging a snowman and presents at night'),
+      shot('6-swarm-close-call', 'A close call among a swarm of ducks'),
+      shot('7-character-shop', 'Character shop with Christmas characters'),
+      shot('8-main-menu', 'Main menu showing Adventure mode')
+    ]
+  },
+  {
+    slug: 'gold-miner',
+    title: 'Gold Miner',
+    kind: 'game',
+    description: 'Swing the claw, grab the gold and beat each level’s goal.',
+    icon: '/games/gold-miner.png'
+  },
+  {
+    slug: 'document-scanner',
+    title: 'Document Scanner',
+    kind: 'app',
+    description: 'Turn a photo of a page into a flat PDF, PNG or WebP file.',
+    icon: '/apps/document-scanner.svg'
+  },
+  {
+    slug: 'ar-measure',
+    title: 'AR Measure',
+    kind: 'app',
+    description: 'Measure objects in a photo, using a bank card or A4 sheet for scale.',
+    icon: '/apps/ar-measure.svg'
+  },
+  {
+    slug: 't9-pad',
+    title: 'T9 Pad',
+    kind: 'app',
+    description: 'A classic phone-keypad keyboard with T9 and multitap typing.',
+    icon: '/apps/t9-pad.svg'
+  }
+];

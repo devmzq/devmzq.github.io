@@ -1,9 +1,10 @@
-<svelte:head>
-  <title>Privacy Policy - Coming Through</title>
-  <meta name="description" content="Privacy policy for the Coming Through game by devmzq." />
-</svelte:head>
+<script>
+  import Seo from '#lib/Seo.svelte';
+</script>
 
-<article class="container py-5 text-break" style="max-width: 48rem">
+<Seo title="Privacy Policy - Coming Through" description="Privacy policy for the Coming Through game by devmzq." />
+
+<article class="container article py-5 text-break">
 <h1 class="h2 fw-semibold mb-3">Privacy Policy for Coming Through</h1>
 <p><strong>Effective date:</strong> December 28, 2026</p>
 

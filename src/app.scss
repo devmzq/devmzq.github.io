@@ -1,0 +1,49 @@
+// Only the parts of Bootstrap the site uses. If a Bootstrap class has no effect,
+// its file is probably missing from this list.
+
+// Follow the visitor's light or dark setting.
+$color-mode-type: media-query;
+
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/variables-dark';
+@import 'bootstrap/scss/maps';
+@import 'bootstrap/scss/mixins';
+@import 'bootstrap/scss/utilities';
+
+@import 'bootstrap/scss/root';
+@import 'bootstrap/scss/reboot';
+@import 'bootstrap/scss/type';
+@import 'bootstrap/scss/containers';
+@import 'bootstrap/scss/grid';
+@import 'bootstrap/scss/buttons';
+@import 'bootstrap/scss/badge';
+@import 'bootstrap/scss/card';
+@import 'bootstrap/scss/nav';
+@import 'bootstrap/scss/navbar';
+@import 'bootstrap/scss/list-group';
+@import 'bootstrap/scss/helpers';
+@import 'bootstrap/scss/utilities/api';
+
+.page {
+  max-width: 62rem;
+}
+
+.article {
+  max-width: 48rem;
+}
+
+// Keeps pixel art sharp when it is scaled.
+.pixelated {
+  image-rendering: pixelated;
+}
+
+.screenshot {
+  width: 100%;
+  height: auto;
+}
+
+.screenshot-strip > img {
+  width: 11.25rem;
+  height: auto;
+}
