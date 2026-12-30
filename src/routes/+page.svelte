@@ -77,8 +77,11 @@
       </div>
       <div class="col-md-8">
         <p class="lead">
-          Ads are how we earn money from our games and apps. That money helps us build them and
-          keep them working.
+          Ads help keep our games and apps free while we can still maintain them.
+        </p>
+        <p>
+          We value your experience and will not flood you with ads. Paid apps have no ads: you pay
+          for them once.
         </p>
         <p class="mb-0"><a href="/ads">More about our ads</a></p>
       </div>

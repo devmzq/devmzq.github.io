@@ -65,7 +65,7 @@
 
 {#if app.ads}
   <p class="container page pt-4 mb-0 text-center text-body-secondary">
-    Ads help us build and maintain this game. <a href="/ads">Why there are ads</a>
+    Ads help keep this game free while we maintain it. <a href="/ads">Why there are ads</a>
   </p>
 {/if}
 

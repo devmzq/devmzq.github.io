@@ -6,19 +6,25 @@
   const withAds = apps.filter((app) => app.ads);
 </script>
 
-<Seo title="Why there are ads · {site.name}" description="Ads help pay for building and maintaining our games and apps." />
+<Seo title="Why there are ads · {site.name}" description="Ads help keep our games and apps free while we maintain them. Paid apps have no ads." />
 
 <article class="container article py-5">
   <h1 class="h2">Why there are ads</h1>
   <p class="lead">
-    Ads are how we earn money from our games and apps. That money helps us build them and keep
-    them working.
+    Ads help keep our games and apps free while we can still maintain them. They are how we earn
+    money from the free ones.
   </p>
   <p>
     {site.name} is an independent developer. When a game or app shows you an ad, the ad company
     can pay us for it. This is our purpose in adding ads: to earn an income from this work, so we
     can keep doing it.
   </p>
+
+  <h2 class="h5">Paid apps have no ads</h2>
+  <p>A paid app is a one-time purchase: you pay once, and it shows no ads.</p>
+
+  <h2 class="h5">We value your experience</h2>
+  <p>We will not flood you with ads. We aim to keep them from getting in your way.</p>
 
   <h2 class="h5">What the money helps with</h2>
   <ul>
@@ -31,7 +37,7 @@
   <h2 class="h5">The ads you may see</h2>
   <p>
     Some ads fill the screen and appear on their own. Others are optional: you choose to watch one
-    and get a reward in the game. We aim to keep ads from getting in your way.
+    and get a reward in the game.
   </p>
   <p>These games show ads:</p>
   <ul>
