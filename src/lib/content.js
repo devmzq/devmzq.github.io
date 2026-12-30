@@ -11,7 +11,7 @@ export const faqs = [
   },
   {
     question: 'Do they work offline?',
-    answer: 'It depends on the title. Ads, and rewards for watching them, need an internet connection.'
+    answer: 'Yes. You only need to be online to see ads or collect the rewards for watching them.'
   },
   {
     question: 'How do I report a bug?',
