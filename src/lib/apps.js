@@ -95,7 +95,7 @@ export const apps = [
     slug: 't9-pad',
     title: 'T9 Pad',
     kind: 'app',
-    description: 'A classic phone-keypad keyboard with T9 and multitap typing.',
+    description: 'A classic phone-keypad keyboard with T9 prediction and multitap typing.',
     icon: '/apps/t9-pad.svg'
   }
 ];
