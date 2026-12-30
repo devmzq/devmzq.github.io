@@ -2,12 +2,13 @@
 export const faqs = [
   {
     question: 'Where can I download your games and apps?',
-    answer: 'On Google Play. A title marked “Coming soon” is not available yet.'
+    answer:
+      'On Google Play, once they are released. Titles marked “Coming soon” are not out yet.'
   },
   {
     question: 'Are they free?',
     answer:
-      'Each Google Play listing shows the price and whether it contains ads or in-app purchases.'
+      'Coming Through is free to download. Each Google Play listing shows the price and any in-app purchases.'
   },
   {
     question: 'Do they work offline?',

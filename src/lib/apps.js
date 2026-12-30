@@ -28,15 +28,15 @@ export const apps = [
     slug: 'coming-through',
     title: 'Coming Through',
     kind: 'game',
-    description: 'A one-button flying game: dodge snowmen, grab coins and unlock 30 characters.',
+    description: 'A one-button flying game: dodge snowmen, grab coins and unlock over 30 characters.',
     icon: '/games/coming-through.png',
     logo: '/games/coming-through-logo.png',
     features: [
-      'One button: tap to fly',
+      'One button: tap to fly, or hold in Copter',
       'Three modes: Adventure, Classic and Copter',
-      '30 characters to unlock with coins',
+      'Over 30 characters to unlock with coins',
       'Daily missions',
-      'Play in portrait or landscape'
+      'Play in portrait or landscape on your phone'
     ],
     privacyUrl: '/privacy/coming-through',
     termsUrl: '/terms/coming-through',
@@ -55,21 +55,21 @@ export const apps = [
     slug: 'gold-miner',
     title: 'Gold Miner',
     kind: 'game',
-    description: 'Swing the claw, grab the gold and beat each level’s goal.',
+    description: 'Swing the claw, grab the gold and reach each level’s goal.',
     icon: '/games/gold-miner.png'
   },
   {
     slug: 'document-scanner',
     title: 'Document Scanner',
     kind: 'app',
-    description: 'Turn a photo of a page into a flat PDF, PNG or WebP file.',
+    description: 'Scan pages with your camera and save them as PDF, PNG or WebP.',
     icon: '/apps/document-scanner.svg'
   },
   {
     slug: 'ar-measure',
     title: 'AR Measure',
     kind: 'app',
-    description: 'Measure objects in a photo, using a bank card or A4 sheet for scale.',
+    description: 'Measure objects in a photo, using a bank card, sheet of paper or floor tile for scale.',
     icon: '/apps/ar-measure.svg'
   },
   {
