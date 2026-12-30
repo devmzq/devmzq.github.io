@@ -8,12 +8,15 @@
 
 <Seo title="Privacy policies · {site.name}" description="Privacy policies for {site.name} games and apps." />
 
-<div class="container article py-5">
-  <h1 class="h2 fw-semibold mb-3">Privacy policies</h1>
-  <p class="text-body-secondary">Choose a game or app to read its policy.</p>
-  <div class="list-group">
+<div class="container article section">
+  <h1>Privacy policies</h1>
+  <p class="text-body-secondary mb-4">Choose a game or app to read its policy.</p>
+  <ul class="lines">
     {#each withPolicy as app (app.slug)}
-      <a class="list-group-item list-group-item-action py-3" href={app.privacyUrl}>{app.title}</a>
+      <li><a class="d-flex align-items-center gap-3 py-3" href={app.privacyUrl}>
+        <img class="icon" src={app.icon} alt="" width="40" height="40" />
+        {app.title}
+      </a></li>
     {/each}
-  </div>
+  </ul>
 </div>

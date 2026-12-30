@@ -1,4 +1,5 @@
 <script>
+  import '@fontsource-variable/newsreader/wght.css';
   import '../app.scss';
   import { site } from '#lib/site.js';
 
@@ -13,15 +14,13 @@
 
 <div class="d-flex flex-column min-vh-100">
   <a class="visually-hidden-focusable p-2" href="#content">Skip to content</a>
-  <header class="border-bottom">
-    <nav class="navbar" aria-label="Main">
-      <div class="container page">
-        <a class="navbar-brand fw-semibold" href="/">{site.name}</a>
-        <div class="navbar-nav flex-row gap-3 gap-sm-4">
-          {#each links as link (link.href)}
-            <a class="nav-link" href={link.href}>{link.label}</a>
-          {/each}
-        </div>
+  <header class="topbar">
+    <nav class="container page d-flex justify-content-between align-items-center py-3" aria-label="Main">
+      <a class="brand" href="/">{site.name}</a>
+      <div class="d-flex gap-3 gap-sm-4">
+        {#each links as link (link.href)}
+          <a href={link.href}>{link.label}</a>
+        {/each}
       </div>
     </nav>
   </header>
@@ -30,7 +29,7 @@
     {@render children()}
   </main>
 
-  <footer class="border-top py-4 text-body-secondary small">
+  <footer class="rule py-4 small text-body-secondary">
     <div class="container page d-flex flex-wrap justify-content-between gap-3">
       <span>© {new Date().getFullYear()} {site.name}</span>
       <span class="d-flex gap-3">

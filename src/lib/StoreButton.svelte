@@ -4,7 +4,7 @@
 </script>
 
 {#if app.playStoreUrl}
-  <a class="btn btn-primary" href={app.playStoreUrl}>Get it on Google Play</a>
+  <a class="button" href={app.playStoreUrl}>Get it on Google Play</a>
 {:else}
-  <span class="badge text-bg-secondary">Coming soon</span>
+  <span class="status">Coming soon</span>
 {/if}

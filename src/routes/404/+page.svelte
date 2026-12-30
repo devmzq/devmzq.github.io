@@ -6,8 +6,8 @@
 
 <Seo title="Page not found · {site.name}" description="This page does not exist." noindex />
 
-<div class="container article py-5 text-center">
-  <h1 class="h2 fw-semibold">Page not found</h1>
-  <p class="text-body-secondary">The address may be wrong, or the page has moved.</p>
-  <a class="btn btn-primary" href="/">Go to the home page</a>
+<div class="container article section text-center">
+  <h1>Page not found</h1>
+  <p class="text-body-secondary mb-4">The address may be wrong, or the page has moved.</p>
+  <a class="button" href="/">Go to the home page</a>
 </div>
