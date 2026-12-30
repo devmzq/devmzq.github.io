@@ -333,7 +333,7 @@ p {
       will-change: transform;
       animation:
         appear 0.8s ease-out var(--wait) backwards,
-        hover 3s cubic-bezier(0.37, 0, 0.63, 1) calc(var(--wait) + 0.8s) infinite alternate;
+        hover 3s cubic-bezier(0.37, 0, 0.63, 1) calc(var(--wait) + 0.8s) infinite alternate backwards;
     }
 
     img:nth-child(even) {
@@ -361,14 +361,15 @@ p {
   }
 }
 
-// A 3D transform keeps the movement on the graphics chip.
+// A 3D transform keeps the movement on the graphics chip. The slight tilt stops the browser
+// snapping the slow movement to whole pixels, which looks like stuttering.
 @keyframes hover {
   from {
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0) rotate(-2deg);
   }
 
   to {
-    transform: translate3d(0, -0.75rem, 0);
+    transform: translate3d(0, -0.75rem, 0) rotate(2deg);
   }
 }
 
