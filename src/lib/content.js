@@ -11,7 +11,7 @@ export const faqs = [
   },
   {
     question: 'Do they work offline?',
-    answer: 'Yes. You only need to be online to see ads or collect the rewards for watching them.'
+    answer: 'Yes. Some may contain ads, and we aim to keep them from getting in your way.'
   },
   {
     question: 'How do I report a bug?',
