@@ -343,15 +343,25 @@ p {
   @media (prefers-reduced-motion: no-preference) {
     img {
       --wait: 0s;
+      --rise: 1.1rem;
+      --drift: 0.4rem;
+      --lean: 3deg;
+      --rise-time: 3s;
+      --drift-time: 4.7s;
+      --lean-time: 3.9s;
       // Its own layer, so it can sit between pixels. Without this, slow pixel art moves in steps.
-      will-change: transform;
+      will-change: transform, translate, rotate;
       animation:
         appear 0.8s ease-out var(--wait) backwards,
-        hover 3s cubic-bezier(0.37, 0, 0.63, 1) calc(var(--wait) + 0.8s) infinite alternate backwards;
+        hover var(--rise-time) cubic-bezier(0.37, 0, 0.63, 1) calc(var(--wait) + 0.8s) infinite alternate backwards,
+        drift var(--drift-time) cubic-bezier(0.37, 0, 0.63, 1) calc(var(--wait) + 0.8s) infinite alternate,
+        lean var(--lean-time) cubic-bezier(0.37, 0, 0.63, 1) calc(var(--wait) + 0.8s) infinite alternate;
     }
 
     img:nth-child(even) {
-      animation-duration: 0.8s, 3.7s;
+      --rise-time: 3.7s;
+      --drift-time: 5.3s;
+      --lean-time: 3.1s;
     }
 
     @for $i from 2 through 6 {
@@ -383,7 +393,27 @@ p {
   }
 
   to {
-    transform: translate3d(0, -0.75rem, 0) rotate(2deg);
+    transform: translate3d(0, calc(-1 * var(--rise)), 0) rotate(2deg);
+  }
+}
+
+@keyframes drift {
+  from {
+    translate: calc(-1 * var(--drift)) 0;
+  }
+
+  to {
+    translate: var(--drift) 0;
+  }
+}
+
+@keyframes lean {
+  from {
+    rotate: calc(-1 * var(--lean));
+  }
+
+  to {
+    rotate: var(--lean);
   }
 }
 
