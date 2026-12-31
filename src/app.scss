@@ -549,3 +549,12 @@ p {
     display: none !important;
   }
 }
+
+// Space is already held for a picture; it appears once complete (see app.html).
+.js img {
+  transition: opacity 0.2s;
+
+  &:not(.in) {
+    opacity: 0;
+  }
+}

@@ -15,8 +15,14 @@ for (const player of document.querySelectorAll('[data-player]')) {
   const wide = video.dataset.widePoster && matchMedia('(min-width: 768px)').matches;
   video.poster = wide ? video.dataset.widePoster : video.dataset.poster;
 
+  // The button waits for the still picture, so it never sits on an empty panel.
+  const still = new Image();
+  const show = () => (button.hidden = false);
+  still.onload = still.onerror = show;
+  still.src = video.poster;
+  video.addEventListener('playing', show);
+
   video.controls = false;
-  button.hidden = false;
   button.addEventListener('click', toggle);
   video.addEventListener('play', update);
   video.addEventListener('pause', update);
