@@ -1,4 +1,3 @@
-<!-- Page title, search description and the preview shown when a link is shared. -->
 <script>
   import { page } from '$app/state';
   import { site } from '#lib/site.js';

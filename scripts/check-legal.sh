@@ -1,14 +1,10 @@
 #!/usr/bin/env bash
-# Stops if the wording of a privacy policy or terms page changed without being approved.
-#   bash scripts/check-legal.sh            check
-#   bash scripts/check-legal.sh --approve  record the current wording as approved
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 record=scripts/legal.sha256
 
 current() {
   for f in src/routes/privacy/*/+page.svelte src/routes/terms/*/+page.svelte; do
-    # Only the text inside <article>, so that design changes do not count.
     printf '%s  %s\n' "$(sed -n '/<article/,/<\/article>/p' "$f" | sed '1d;$d' | sha256sum | cut -d' ' -f1)" "$f"
   done
 }

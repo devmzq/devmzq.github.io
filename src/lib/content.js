@@ -1,4 +1,3 @@
-// Questions on the home page. Keep only what is true for your apps.
 export const faqs = [
   {
     question: 'Where can I download your games and apps?',

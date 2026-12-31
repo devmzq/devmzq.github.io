@@ -1,7 +1,3 @@
-<!--
-  The panel that introduces a game. Back to front: the gameplay video (or a sunset if there is
-  none), the characters, then whatever the page puts inside.
--->
 <script>
   import Gameplay from '#lib/Gameplay.svelte';
 

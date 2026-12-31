@@ -20,7 +20,6 @@
   <header class="topbar">
     <nav class="container page d-flex justify-content-between align-items-center gap-4 py-3" aria-label="Main">
       <a class="brand" href="/">{site.name}</a>
-      <!-- Wide screens: links in a row. -->
       <div class="d-none d-sm-flex gap-4">
         {#each links as link (link.href)}
           <a href={link.href} aria-current={page.url.pathname === link.href ? 'page' : undefined}>
@@ -28,7 +27,6 @@
           </a>
         {/each}
       </div>
-      <!-- Small screens: the same links behind a menu button. static/menu.js closes it. -->
       <details class="menu d-sm-none">
         <summary aria-label="Menu">
           <svg viewBox="0 0 20 20" width="20" height="20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">

@@ -1,4 +1,3 @@
-// The list of pages given to search engines. It follows src/lib/apps.js.
 import { apps } from '#lib/apps.js';
 import { site } from '#lib/site.js';
 

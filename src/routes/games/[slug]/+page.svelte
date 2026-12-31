@@ -7,7 +7,6 @@
   let { data } = $props();
   let app = $derived(data.app);
 
-  // Tells search engines what this page is about. "<" is escaped so no text can end the tag.
   let details = $derived(
     JSON.stringify({
       '@context': 'https://schema.org',
@@ -70,8 +69,6 @@
 {/if}
 
 <div class="container page">
-  <!-- Focusable so keyboard users can scroll the strip. -->
-  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div class="strip mt-5" role="region" aria-label="{app.title} screenshots" tabindex="0">
     {#each app.screenshots as shot (shot.src)}
       <div>

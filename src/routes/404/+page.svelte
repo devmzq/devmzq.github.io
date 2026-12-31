@@ -1,4 +1,3 @@
-<!-- GitHub Pages shows this (as 404.html) for any address that does not exist. -->
 <script>
   import Seo from '#lib/Seo.svelte';
   import { site } from '#lib/site.js';

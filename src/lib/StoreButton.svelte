@@ -1,4 +1,3 @@
-<!-- Google's own Google Play badge, or "Coming soon" while the title has no store link. -->
 <script>
   let { app } = $props();
 </script>
