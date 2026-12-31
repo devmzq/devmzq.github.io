@@ -6,5 +6,5 @@ export const site = {
   // Leave empty to hide. Anything set here is public.
   email: 'devmzq@gmail.com',
   // Your Google Play developer page. Leave empty until it exists.
-  playStoreUrl: ''
+  playStoreUrl: 'https://play.google.com/store/apps/dev?id=6117967058995358292'
 };

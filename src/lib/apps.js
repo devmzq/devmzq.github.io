@@ -51,6 +51,7 @@ export const apps = [
     kind: 'game',
     description: 'A one-button flying game: dodge snowmen, grab coins and unlock over 30 characters.',
     icon: '/games/coming-through.png',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.devmzq.comingthrough',
     logo: '/games/coming-through-logo.png',
     preview: '/games/coming-through-preview.png',
     features: [

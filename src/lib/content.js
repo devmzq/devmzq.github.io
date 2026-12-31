@@ -3,7 +3,7 @@ export const faqs = [
   {
     question: 'Where can I download your games and apps?',
     answer:
-      'On Google Play, once they are released. Titles marked “Coming soon” are not out yet.'
+      'On Google Play. Titles marked “Coming soon” are not out yet.'
   },
   {
     question: 'Are they free?',
