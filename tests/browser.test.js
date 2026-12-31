@@ -89,7 +89,7 @@ before(async () => {
 after(async () => {
   socket?.close();
   chrome?.kill();
-  if (chrome) await once(chrome, 'exit');
+  if (chrome) await once(chrome, 'close');
   server?.close();
   rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
 });
