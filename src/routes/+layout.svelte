@@ -1,15 +1,17 @@
 <script>
-  import { page } from '$app/state';
   import '@fontsource-variable/newsreader/wght.css';
   import '../app.scss';
   import { site } from '#lib/site.js';
 
   let { children } = $props();
 
+  const games = { href: '/#games', label: 'Games & apps' };
+  const support = { href: '/#support', label: 'Support' };
+  const menu = [games, support];
   const links = [
-    { href: '/#games', label: 'Games & apps' },
+    games,
     { href: '/ads', label: 'Why ads' },
-    { href: '/#support', label: 'Support' },
+    support,
     { href: '/privacy', label: 'Privacy' },
     { href: '/terms', label: 'Terms' }
   ];
@@ -20,30 +22,11 @@
   <header class="topbar">
     <nav class="container page d-flex justify-content-between align-items-center gap-4 py-3" aria-label="Main">
       <a class="brand" href="/">{site.name}</a>
-      <div class="d-none d-sm-flex gap-4">
-        {#each links as link (link.href)}
-          <a href={link.href} aria-current={page.url.pathname === link.href ? 'page' : undefined}>
-            {link.label}
-          </a>
+      <div class="d-flex gap-4">
+        {#each menu as link (link.href)}
+          <a href={link.href}>{link.label}</a>
         {/each}
       </div>
-      <details class="menu d-sm-none">
-        <summary aria-label="Menu">
-          <svg viewBox="0 0 20 20" width="20" height="20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-            <path class="bars" d="M3 6h14M3 10h14M3 14h14" />
-            <path class="cross" d="M5 5l10 10M15 5L5 15" />
-          </svg>
-        </summary>
-        <div class="menu-panel">
-          <div class="container page">
-            {#each links as link (link.href)}
-              <a href={link.href} aria-current={page.url.pathname === link.href ? 'page' : undefined}>
-                {link.label}
-              </a>
-            {/each}
-          </div>
-        </div>
-      </details>
     </nav>
   </header>
 

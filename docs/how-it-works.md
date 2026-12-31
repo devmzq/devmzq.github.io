@@ -34,6 +34,7 @@ src/
   lib/Seo.svelte       page title and the preview shown when a link is shared
   lib/StoreButton.svelte   The Google Play badge or "Coming soon"
   lib/Gameplay.svelte      the gameplay video and its pause button
+  lib/Strip.svelte         one swipeable row of screenshots
   routes/              one folder per page (see below)
   app.scss             the look: colours, type, spacing and the phone frames
   app.html             the outer HTML shared by every page
@@ -98,9 +99,9 @@ them to suit it. No fonts or files are loaded from other companies' servers.
 
 - **Everything on the site is public**, including the name, address and phone number in the
   terms page. It also stays in the Git history.
-- **The pages are plain HTML** with three small scripts. `static/player.js` runs the pause button
-  on gameplay videos; without it, visitors get the browser's own controls. `static/menu.js`
-  closes the small-screen menu after a tap; the menu opens without it. `static/cast.js` gives
+- **The pages are plain HTML** with two small scripts. `static/player.js` runs the pause button
+  on gameplay videos; without it, visitors get the browser's own controls, and it does not
+  start the video for visitors who have data saving on. `static/cast.js` gives
   each floating character its own random movement; without it, they float a fixed way.
 - **Dark mode is automatic.** It follows the visitor's device setting.
 - **A missing Bootstrap style** usually means its part is not listed in `src/app.scss`.

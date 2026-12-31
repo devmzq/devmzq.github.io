@@ -33,12 +33,6 @@
       <StoreButton app={featured} />
     </div>
   </Stage>
-  {#if featured.privacyUrl || featured.termsUrl}
-    <p class="d-flex justify-content-center gap-4 small mt-3 mb-0">
-      {#if featured.privacyUrl}<a href={featured.privacyUrl}>Privacy policy</a>{/if}
-      {#if featured.termsUrl}<a href={featured.termsUrl}>Terms of service</a>{/if}
-    </p>
-  {/if}
 </section>
 
 <section id="games" class="section" aria-labelledby="games-heading">
@@ -50,14 +44,24 @@
           <article class="d-flex gap-3 py-4 h-100 rule">
             <img class="icon" src={app.icon} alt="" width="64" height="64" />
             <div>
-              <h3 class="h4 mb-1">{app.title}</h3>
+              <h3 class="h4 mb-1">
+                {#if app.screenshots}
+                  <a href="/games/{app.slug}">{app.title}</a>
+                {:else}
+                  {app.title}
+                {/if}
+                {#if !app.playStoreUrl}<span class="soon">Coming soon</span>{/if}
+              </h3>
               <p class="text-body-secondary mb-2">{app.description}</p>
-              <div class="d-flex flex-wrap align-items-center gap-3 small">
-                <StoreButton {app} />
-                {#if app.screenshots}<a href="/games/{app.slug}">Details</a>{/if}
-                {#if app.privacyUrl}<a href={app.privacyUrl}>Privacy policy</a>{/if}
-                {#if app.termsUrl}<a href={app.termsUrl}>Terms</a>{/if}
-              </div>
+              {#if app.playStoreUrl || (!app.screenshots && (app.privacyUrl || app.termsUrl))}
+                <div class="d-flex flex-wrap align-items-center gap-3 small">
+                  {#if app.playStoreUrl}<StoreButton {app} />{/if}
+                  {#if !app.screenshots}
+                    {#if app.privacyUrl}<a href={app.privacyUrl}>Privacy policy</a>{/if}
+                    {#if app.termsUrl}<a href={app.termsUrl}>Terms</a>{/if}
+                  {/if}
+                </div>
+              {/if}
             </div>
           </article>
         </li>
@@ -66,26 +70,6 @@
     {#if site.playStoreUrl}
       <p class="mt-4 mb-0"><a href={site.playStoreUrl}>See everything on Google Play</a></p>
     {/if}
-  </div>
-</section>
-
-<section class="section rule" aria-labelledby="ads-heading">
-  <div class="container page">
-    <div class="row g-4">
-      <div class="col-md-4">
-        <h2 id="ads-heading" class="title">Why there are ads</h2>
-      </div>
-      <div class="col-md-8">
-        <p class="lead">
-          Ads help keep our games and apps free while we can still maintain them.
-        </p>
-        <p>
-          We value your experience and will not flood you with ads. Paid apps have no ads.
-          Paid apps and remove-ads are one-time purchases, not subscriptions.
-        </p>
-        <p class="mb-0"><a href="/ads">More about our ads</a></p>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -100,7 +84,10 @@
           {#each faqs as faq (faq.question)}
             <details>
               <summary>{faq.question}</summary>
-              <p class="text-body-secondary">{faq.answer}</p>
+              <p class="text-body-secondary">
+                {faq.answer}
+                {#if faq.link}<a href={faq.link.href}>{faq.link.label}</a>{/if}
+              </p>
             </details>
           {/each}
         </div>

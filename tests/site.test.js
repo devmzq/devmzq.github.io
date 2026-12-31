@@ -61,3 +61,51 @@ test('the addresses that must keep working are there', () => {
   assert.ok(addresses.length >= 5);
   assert.deepEqual(addresses.filter((address) => !fileFor(address)), []);
 });
+
+const linksIn = (html, name) => {
+  const part = html.match(new RegExp(`<${name}\\b[\\s\\S]*?</${name}>`))?.[0] ?? '';
+  return tags(part, 'a').map((tag) => attribute(tag, 'href'));
+};
+const inOrder = (html, marks) => {
+  const found = marks.map((mark) => html.indexOf(mark));
+  assert.deepEqual(marks.filter((_, i) => found[i] < 0), [], 'missing from the page');
+  assert.deepEqual(found, found.toSorted((a, b) => a - b), marks.join(' < '));
+};
+
+test('the top menu has two links and needs no menu button', () => {
+  for (const { address, html } of pages) {
+    assert.deepEqual(linksIn(html, 'header'), ['/', '/#games', '/#support'], address);
+    assert.ok(!html.includes('menu.js'), address);
+    for (const href of ['/ads', '/privacy', '/terms'])
+      assert.ok(linksIn(html, 'footer').includes(href), `${address}: footer ${href}`);
+  }
+});
+
+test('the home page puts the games first', () => {
+  const home = byAddress.get('/');
+  inOrder(home, ['id="featured-heading"', 'id="games-heading"', 'id="faq-heading"', 'id="support-heading"']);
+  assert.ok(!home.includes('id="ads-heading"'));
+  assert.ok(!home.includes('href="/privacy/coming-through"'));
+  assert.ok(!home.includes('href="/terms/coming-through"'));
+  const questions = home.split('id="faq-heading"')[1].split('id="support-heading"')[0];
+  assert.ok(questions.includes('href="/ads"'));
+  const names = [...home.matchAll(/<h3\b[^>]*>[\s\S]*?<\/h3>/g)].map(([heading]) => heading);
+  assert.equal(names.length, 4);
+  for (const name of names) assert.match(name, /Coming soon/);
+});
+
+test('the game page shows screenshots first, in strips that open the full picture', () => {
+  const html = byAddress.get('/games/coming-through');
+  inOrder(html, [
+    '<h1',
+    'aria-label="Coming Through screenshots"',
+    'aria-label="Landscape"',
+    'aria-label="On a tablet"',
+    'id="features-heading"',
+    'Ads help keep this game free',
+    'href="/privacy/coming-through"'
+  ]);
+  const shots = [...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>\s*(<img\b[^>]*class="phone[^>]*>)/g)];
+  assert.equal(shots.length, 18);
+  for (const [, href, image] of shots) assert.equal(href, attribute(image, 'src'));
+});

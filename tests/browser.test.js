@@ -133,3 +133,20 @@ for (const { address } of pages) {
     assert.deepEqual(wrong, []);
   });
 }
+
+test('the video does not start by itself when data saving is on', { timeout: 60000 }, async () => {
+  await send('Emulation.setEmulatedMedia', {
+    features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }]
+  });
+  const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', {
+    source: `Object.defineProperty(navigator, 'connection', { value: { saveData: true } })`
+  });
+  const load = new Promise((done) => (loaded = done));
+  await send('Page.navigate', { url: `${origin}/games/coming-through` });
+  await load;
+  const [autoplay, paused] = await evaluate(
+    `[document.querySelector('video').autoplay, document.querySelector('video').paused]`
+  );
+  await send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+  assert.deepEqual({ autoplay, paused }, { autoplay: false, paused: true });
+});

@@ -59,8 +59,9 @@ well on a dark purple background.
 For its own picture when a link to the page is shared, add `preview`: the path of a 1200×630
 image in `static/`. Without it, the site's `preview.png` is used.
 
-For landscape or tablet screenshots, add `galleries` to the entry. Each has a title and a list
-of pictures with their sizes:
+Each set of screenshots shows as one swipeable row, and a tap opens the full picture. For
+landscape or tablet screenshots, add `galleries` to the entry. Each becomes its own row, with a
+title and a list of pictures with their sizes:
 
 ```js
 galleries: [

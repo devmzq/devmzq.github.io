@@ -7,7 +7,8 @@ export const faqs = [
   {
     question: 'Are they free?',
     answer:
-      'Coming Through is free to download, with ads. Paid apps have no ads. Paid apps, and remove-ads where offered, are one-time purchases, with no subscriptions. Each Google Play listing shows the price and any in-app purchases.'
+      'Coming Through is free to download, with ads. Paid apps have no ads. Paid apps, and remove-ads where offered, are one-time purchases, with no subscriptions. Each Google Play listing shows the price and any in-app purchases.',
+    link: { href: '/ads', label: 'Why there are ads' }
   },
   {
     question: 'Do they work offline?',

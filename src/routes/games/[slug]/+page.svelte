@@ -1,6 +1,7 @@
 <script>
   import Seo from '#lib/Seo.svelte';
   import Stage from '#lib/Stage.svelte';
+  import Strip from '#lib/Strip.svelte';
   import StoreButton from '#lib/StoreButton.svelte';
   import { site } from '#lib/site.js';
 
@@ -43,8 +44,19 @@
   </Stage>
 </div>
 
+<div class="container page pt-5">
+  <Strip label="{app.title} screenshots" shots={app.screenshots} upright />
+</div>
+
+{#each app.galleries ?? [] as gallery (gallery.title)}
+  <section class="container page pt-3" aria-label={gallery.title}>
+    <h2 class="title mb-3">{gallery.title}</h2>
+    <Strip label={gallery.title} shots={gallery.shots} />
+  </section>
+{/each}
+
 {#if app.features}
-  <section class="pt-5" aria-labelledby="features-heading">
+  <section class="pt-4" aria-labelledby="features-heading">
     <div class="container page">
       <div class="row g-4">
         <div class="col-md-4">
@@ -68,38 +80,8 @@
   </p>
 {/if}
 
-<div class="container page">
-  <div class="strip mt-5" role="region" aria-label="{app.title} screenshots" tabindex="0">
-    {#each app.screenshots as shot (shot.src)}
-      <div>
-        <img class="phone" src={shot.src} alt={shot.alt} width="540" height="960" />
-      </div>
-    {/each}
-  </div>
-</div>
-
-{#each app.galleries ?? [] as gallery (gallery.title)}
-  <section class="container page pt-4 pb-5" aria-label={gallery.title}>
-    <h2 class="title mb-4">{gallery.title}</h2>
-    <div class="row row-cols-1 row-cols-sm-2 g-4 align-items-start justify-content-center">
-      {#each gallery.shots as shot (shot.src)}
-        <div class="col">
-          <img
-            class={['phone', { upright: shot.height > shot.width }]}
-            src={shot.src}
-            alt={shot.alt}
-            width={shot.width}
-            height={shot.height}
-            loading="lazy"
-          />
-        </div>
-      {/each}
-    </div>
-  </section>
-{/each}
-
 {#if app.privacyUrl || app.termsUrl}
-  <p class="container page d-flex justify-content-center gap-4 small pb-5">
+  <p class="container page d-flex justify-content-center gap-4 small pt-4 pb-5">
     {#if app.privacyUrl}<a href={app.privacyUrl}>Privacy policy</a>{/if}
     {#if app.termsUrl}<a href={app.termsUrl}>Terms of service</a>{/if}
   </p>

@@ -22,7 +22,7 @@ for (const player of document.querySelectorAll('[data-player]')) {
   video.addEventListener('play', update);
   video.addEventListener('pause', update);
 
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) {
     video.autoplay = false;
     video.pause();
     video.load();
