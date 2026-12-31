@@ -39,6 +39,8 @@ src/
   app.html             the outer HTML shared by every page
 static/                files copied to the site unchanged: images, app-ads.txt and so on
 scripts/publish.sh     what `npm run publish-site` runs
+scripts/verify.sh      the checks (see below)
+tests/                 what the checks test
 vite.config.js         build settings
 ```
 
@@ -102,6 +104,16 @@ them to suit it. No fonts or files are loaded from other companies' servers.
   each floating character its own random movement; without it, they float a fixed way.
 - **Dark mode is automatic.** It follows the visitor's device setting.
 - **A missing Bootstrap style** usually means its part is not listed in `src/app.scss`.
-- **The Actions workflow** (`.github/workflows/deploy.yml`) is another way to publish, which
-  is not in use. To switch to it, set Pages to **GitHub Actions** and add
-  `push: { branches: [main] }` under `on:`.
+- **The CSS keeps only the Bootstrap helpers the pages use.** A new kind of helper (for example
+  `rounded`) needs its name added to the `$utilities` list in `src/app.scss`.
+- **Pictures stay hidden until fully loaded.** The small script in `src/app.html` does this. It is
+  written into the page, so that it listens before the first picture arrives.
+
+## Checks
+
+| Command | What it checks |
+|---|---|
+| `bash scripts/verify.sh` | Policy wording, the build, links, pictures, headings, sitemap, fixed addresses |
+| `bash scripts/verify.sh full` | All that, then every page in Chrome: no sideways scrolling or errors |
+
+The full check saves a picture of each page to `screenshots/`. Publishing runs it first.

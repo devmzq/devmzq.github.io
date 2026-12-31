@@ -14,8 +14,7 @@ if [ -n "$(git status --porcelain)" ]; then
   exit 1
 fi
 
-bash scripts/check-legal.sh
-npm run build
+bash scripts/verify.sh full
 
 tmp=$(mktemp -d)
 trap 'git -C "$root" worktree remove --force "$tmp"' EXIT

@@ -1,7 +1,4 @@
-// The look of the site. Bootstrap supplies the grid and helpers; the rest is below.
-// If a Bootstrap class has no effect, its file is probably missing from the list.
 
-// Follow the visitor's light or dark setting.
 $color-mode-type: media-query;
 $font-family-sans-serif: (-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Noto Sans', sans-serif);
 $headings-font-weight: 500;
@@ -14,6 +11,13 @@ $lead-font-weight: 400;
 @import 'bootstrap/scss/maps';
 @import 'bootstrap/scss/mixins';
 @import 'bootstrap/scss/utilities';
+$utilities: map-get-multiple($utilities, (
+  'display', 'flex', 'flex-direction', 'flex-grow', 'flex-wrap', 'justify-content', 'align-items',
+  'width', 'height', 'min-viewport-height', 'gap', 'row-gap', 'column-gap',
+  'margin', 'margin-x', 'margin-y', 'margin-top', 'margin-end', 'margin-bottom', 'margin-start',
+  'padding', 'padding-x', 'padding-y', 'padding-top', 'padding-end', 'padding-bottom', 'padding-start',
+  'font-weight', 'text-align', 'white-space', 'word-wrap', 'color'
+));
 
 @import 'bootstrap/scss/root';
 @import 'bootstrap/scss/reboot';
@@ -23,7 +27,6 @@ $lead-font-weight: 400;
 @import 'bootstrap/scss/helpers';
 @import 'bootstrap/scss/utilities/api';
 
-// Colours. Change them here: light first, dark below.
 :root {
   --bs-body-bg: #faf9f6;
   --bs-body-bg-rgb: 250, 249, 246;
@@ -56,7 +59,7 @@ $lead-font-weight: 400;
 }
 
 html {
-  scroll-padding-top: 4.5rem; // keeps headings clear of the top bar
+  scroll-padding-top: 4.5rem;
 }
 
 body {
@@ -108,7 +111,6 @@ p {
   border-top: 1px solid var(--bs-border-color);
 }
 
-// Pill buttons: dark on light, light on dark.
 .button {
   display: inline-block;
   padding: 0.65rem 1.4rem;
@@ -129,8 +131,6 @@ p {
   font-size: 0.875rem;
 }
 
-// Google's badge, unchanged. Its picture includes the clear space Google asks for, a quarter of the
-// badge's height; the margins let the badge itself line up with the buttons and text beside it.
 .store-badge {
   display: inline-block;
   margin: -0.75rem;
@@ -143,7 +143,6 @@ p {
   }
 }
 
-// Top bar
 .topbar {
   position: sticky;
   top: 0;
@@ -168,14 +167,13 @@ p {
   }
 }
 
-// The menu on small screens
 .menu {
   summary {
     display: grid;
     place-items: center;
     width: 2.5rem;
     height: 2.5rem;
-    margin: -0.5rem -0.6rem -0.5rem 0; // a big tap area without a taller bar
+    margin: -0.5rem -0.6rem -0.5rem 0;
     color: var(--bs-body-color);
     list-style: none;
     cursor: pointer;
@@ -195,7 +193,6 @@ p {
   }
 }
 
-// Drops down from the top bar, across the whole screen.
 .menu-panel {
   position: absolute;
   top: 100%;
@@ -216,7 +213,6 @@ p {
   }
 }
 
-// The featured game, on a sunset taken from its own sky.
 .stage {
   overflow: hidden;
   border-radius: 1.75rem;
@@ -237,7 +233,6 @@ p {
     color: #231a3d;
   }
 
-  // The same size as the button beside it. The dark backing keeps it readable on any picture.
   .status {
     display: inline-block;
     padding: 0.65rem 1.4rem;
@@ -253,7 +248,6 @@ p {
   }
 }
 
-// Keeps pixel art sharp when it is scaled.
 .pixelated {
   image-rendering: pixelated;
 }
@@ -263,13 +257,11 @@ p {
   width: 100%;
   height: auto;
   border-radius: 0.9rem;
-  // The frame, then the shadow. Neither changes the picture's shape.
   box-shadow:
     0 0 0 0.375rem #16121f,
     0 1.5rem 3rem -1rem rgba(20, 10, 35, 0.55);
 }
 
-// The stage's layers: video, characters, text.
 .stage {
   position: relative;
   isolation: isolate;
@@ -293,7 +285,6 @@ p {
   image-rendering: pixelated;
 }
 
-// Darkens the video behind the text only, so the play underneath stays clear.
 .filmed::after {
   content: '';
   position: absolute;
@@ -307,7 +298,6 @@ p {
   pointer-events: none;
 }
 
-// Characters: three down each side on wide screens, one row along the bottom on phones.
 .cast {
   position: absolute;
   inset: auto 0 4.5rem;
@@ -339,7 +329,6 @@ p {
     img:nth-child(6) { top: 58%; right: 6%; }
   }
 
-  // Each character fades in after the one before, then starts to float.
   @media (prefers-reduced-motion: no-preference) {
     img {
       --wait: 0s;
@@ -349,7 +338,6 @@ p {
       --rise-time: 3s;
       --drift-time: 4.7s;
       --lean-time: 3.9s;
-      // Its own layer, so it can sit between pixels. Without this, slow pixel art moves in steps.
       will-change: transform, translate, rotate;
       animation:
         appear 0.8s ease-out var(--wait) backwards,
@@ -379,14 +367,11 @@ p {
 }
 
 @keyframes appear {
-  // Opacity only: growing the video would show its edges inside the panel.
   from {
     opacity: 0;
   }
 }
 
-// A 3D transform keeps the movement on the graphics chip. The slight tilt stops the browser
-// snapping the slow movement to whole pixels, which looks like stuttering.
 @keyframes hover {
   from {
     transform: translate3d(0, 0, 0) rotate(-2deg);
@@ -417,7 +402,6 @@ p {
   }
 }
 
-// The small-screen menu and the answers ease in when opened.
 @media (prefers-reduced-motion: no-preference) {
   .menu[open] .menu-panel,
   .faq [open] p {
@@ -435,7 +419,6 @@ p {
 .pause {
   z-index: 1;
 
-  // A finger needs more room than the drawn circle: taps count from 0.6rem around it too.
   &::after {
     content: '';
     position: absolute;
@@ -476,13 +459,11 @@ p {
   }
 }
 
-// A portrait picture in a two-column gallery would otherwise be very tall.
 .phone.upright {
   max-width: 19rem;
   margin-inline: auto;
 }
 
-// Screenshot strip on a game's own page
 .strip {
   display: flex;
   gap: 1.5rem;
@@ -497,7 +478,6 @@ p {
     scroll-snap-align: start;
   }
 
-  // The thin outer line keeps the frame visible in dark mode.
   .phone {
     box-shadow:
       0 0 0 0.3rem #16121f,
@@ -505,8 +485,6 @@ p {
   }
 }
 
-// The other games and apps: one column, two on wider screens. A grid, not Bootstrap's row,
-// whose wide gutter made phones scroll sideways.
 .app-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -522,7 +500,6 @@ p {
   border-radius: 23%;
 }
 
-// Lists separated by thin lines instead of boxes
 .lines {
   margin: 0;
   padding: 0;
@@ -560,13 +537,11 @@ p {
   }
 }
 
-// Privacy policies and terms. Links in running text are underlined, not only coloured.
 .article p a,
 .article ul:not(.lines) a {
   text-decoration: underline;
 }
 
-// The pages write <h1 class="h2">, <h2 class="h5"> and <h3 class="h6">. Match those names.
 .article h1 {
   margin-bottom: 1.5rem;
   font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
@@ -581,7 +556,6 @@ p {
   font-size: 1.15rem;
 }
 
-// Printing a policy: just the text.
 @media print {
   .topbar,
   footer {
@@ -589,7 +563,6 @@ p {
   }
 }
 
-// Space is already held for a picture; it appears once complete (see app.html).
 .js img {
   transition: opacity 0.2s;
 

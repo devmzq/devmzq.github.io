@@ -9,8 +9,6 @@
     <link rel="apple-touch-icon" href="%sveltekit.assets%/apple-touch-icon.png" />
     <link rel="icon" href="%sveltekit.assets%/favicon.svg" />
     <script>
-      // Pictures stay hidden until they have fully arrived. Without scripts they show as usual.
-      // Here, not in a file, so that it listens before the first picture loads.
       document.documentElement.classList.add('js');
       for (const type of ['load', 'error'])
         document.addEventListener(type, (e) => e.target.tagName === 'IMG' && e.target.classList.add('in'), true);

@@ -1,0 +1,135 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { createReadStream, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
+import { extname, join } from 'node:path';
+import { after, before, test } from 'node:test';
+import { fileFor, pages, root } from './files.js';
+
+const types = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css',
+  '.js': 'text/javascript',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.webm': 'video/webm',
+  '.mp4': 'video/mp4',
+  '.woff2': 'font/woff2',
+  '.xml': 'application/xml'
+};
+const widths = [360, 768, 1280];
+const shots = join(root, 'screenshots');
+const profile = mkdtempSync(join(tmpdir(), 'site-check-'));
+const waiting = new Map();
+const problems = [];
+let server, chrome, socket, origin, session, loaded;
+let lastId = 0;
+
+const send = (method, params = {}, sessionId = session) =>
+  new Promise((done, failed) => {
+    const id = ++lastId;
+    waiting.set(id, { done, failed });
+    socket.send(JSON.stringify({ id, method, params, sessionId }));
+  });
+
+const receive = ({ data }) => {
+  const { id, method, params, result, error } = JSON.parse(data);
+  if (id) {
+    const call = waiting.get(id);
+    waiting.delete(id);
+    return error ? call.failed(new Error(error.message)) : call.done(result);
+  }
+  if (method === 'Page.loadEventFired') loaded?.();
+  if (method === 'Runtime.exceptionThrown') problems.push(params.exceptionDetails.exception?.description);
+  if (method === 'Runtime.consoleAPICalled' && params.type === 'error')
+    problems.push(params.args.map((arg) => arg.value ?? arg.description).join(' '));
+  if (method === 'Log.entryAdded' && params.entry.level === 'error')
+    problems.push(`${params.entry.text} ${params.entry.url ?? ''}`);
+};
+
+before(async () => {
+  server = createServer((request, response) => {
+    const file = fileFor(new URL(request.url, 'http://local').pathname);
+    if (!file) return response.writeHead(404).end();
+    response.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' });
+    createReadStream(file).pipe(response);
+  }).listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  origin = `http://127.0.0.1:${server.address().port}`;
+
+  chrome = spawn(process.env.CHROME ?? 'google-chrome', [
+    '--headless=new',
+    '--remote-debugging-port=0',
+    '--hide-scrollbars',
+    `--user-data-dir=${profile}`,
+    'about:blank'
+  ]);
+  const address = await new Promise((done, failed) => {
+    let text = '';
+    chrome.once('error', failed);
+    chrome.stderr.on('data', (chunk) => {
+      text += chunk;
+      const found = text.match(/DevTools listening on (\S+)/);
+      if (found) done(found[1]);
+    });
+  });
+  socket = new WebSocket(address);
+  socket.onmessage = receive;
+  await once(socket, 'open');
+
+  const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
+  ({ sessionId: session } = await send('Target.attachToTarget', { targetId, flatten: true }));
+  for (const domain of ['Page', 'Runtime', 'Log']) await send(`${domain}.enable`);
+  mkdirSync(shots, { recursive: true });
+});
+
+after(async () => {
+  socket?.close();
+  chrome?.kill();
+  if (chrome) await once(chrome, 'exit');
+  server?.close();
+  rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
+});
+
+const evaluate = async (expression) =>
+  (await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result.value;
+
+for (const { address } of pages) {
+  test(`${address} fits its screen and logs no errors`, { timeout: 60000 }, async () => {
+    const wrong = [];
+    for (const scheme of ['light', 'dark'])
+      for (const width of widths) {
+        const size = { width, height: 800, deviceScaleFactor: 1, mobile: width < 768 };
+        await send('Emulation.setDeviceMetricsOverride', size);
+        await send('Emulation.setEmulatedMedia', {
+          features: [
+            { name: 'prefers-color-scheme', value: scheme },
+            { name: 'prefers-reduced-motion', value: 'reduce' }
+          ]
+        });
+        problems.length = 0;
+        const load = new Promise((done) => (loaded = done));
+        await send('Page.navigate', { url: origin + address });
+        await load;
+        await evaluate(`Promise.all([
+          document.fonts.ready,
+          ...[...document.images].map((i) => ((i.loading = 'eager'), i.decode().catch(() => {})))
+        ]).then(() => new Promise((done) => setTimeout(done, 300)))`);
+        const [content, height] = await evaluate(
+          '[document.documentElement.scrollWidth, document.documentElement.scrollHeight]'
+        );
+        if (content > width) wrong.push(`${scheme} ${width}: ${content - width}px too wide`);
+        wrong.push(...problems.map((problem) => `${scheme} ${width}: ${problem}`));
+        const { data } = await send('Page.captureScreenshot', {
+          captureBeyondViewport: true,
+          clip: { x: 0, y: 0, width, height, scale: 1 }
+        });
+        const name = address.slice(1).replaceAll('/', '-') || 'home';
+        writeFileSync(join(shots, `${name}-${scheme}-${width}.png`), Buffer.from(data, 'base64'));
+      }
+    assert.deepEqual(wrong, []);
+  });
+}
