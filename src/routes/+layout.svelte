@@ -61,6 +61,7 @@
           <a class="text-reset" href={link.href}>{link.label}</a>
         {/each}
       </span>
+      <span class="w-100">Google Play and the Google Play logo are trademarks of Google LLC.</span>
     </div>
   </footer>
 </div>

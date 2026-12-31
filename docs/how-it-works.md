@@ -32,7 +32,7 @@ src/
   lib/site.js          site name, web address, email, Google Play link
   lib/content.js       the questions and answers on the home page
   lib/Seo.svelte       page title and the preview shown when a link is shared
-  lib/StoreButton.svelte   "Get it on Google Play" or "Coming soon"
+  lib/StoreButton.svelte   The Google Play badge or "Coming soon"
   lib/Gameplay.svelte      the gameplay video and its pause button
   routes/              one folder per page (see below)
   app.scss             the look: colours, type, spacing and the phone frames

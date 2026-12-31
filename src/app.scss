@@ -129,6 +129,20 @@ p {
   font-size: 0.875rem;
 }
 
+// Google's badge, unchanged. Its picture includes the clear space Google asks for, a quarter of the
+// badge's height; the margins let the badge itself line up with the buttons and text beside it.
+.store-badge {
+  display: inline-block;
+  margin: -0.75rem;
+  border-radius: 1rem;
+
+  img {
+    display: block;
+    width: auto;
+    height: 4.5rem;
+  }
+}
+
 // Top bar
 .topbar {
   position: sticky;

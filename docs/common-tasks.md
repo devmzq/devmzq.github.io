@@ -10,7 +10,7 @@ In `src/lib/apps.js`, add its store link to the entry:
 playStoreUrl: 'https://play.google.com/store/apps/details?id=com.devmzq.comingthrough',
 ```
 
-"Coming soon" turns into a Google Play button everywhere.
+"Coming soon" turns into the Google Play badge everywhere.
 
 ## Add a game or app
 
