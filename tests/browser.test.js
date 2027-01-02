@@ -227,6 +227,7 @@ test('a late floating character fades in instead of popping up', { timeout: 6000
   await send('Emulation.setEmulatedMedia', {
     features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }]
   });
+  await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 800, deviceScaleFactor: 1, mobile: true });
   await send('Network.enable');
   await send('Network.setCacheDisabled', { cacheDisabled: true });
   let release;
@@ -240,9 +241,12 @@ test('a late floating character fades in instead of popping up', { timeout: 6000
     if (!check()) new MutationObserver(check).observe(character, { attributes: true });
   })`);
   await new Promise((done) => setTimeout(done, 1500));
+  const place = `document.querySelectorAll('.cast img')[1].offsetLeft`;
+  const placeBefore = await evaluate(place);
   release();
   held.clear();
   const arrived = await opacity;
+  assert.equal(await evaluate(place), placeBefore, 'a character already showing moved when another arrived');
   assert.ok(arrived < 0.5, `opacity on arrival was ${arrived}`);
   const jump = await evaluate(`(() => {
     const character = document.querySelector('.cast img');
