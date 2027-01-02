@@ -6,7 +6,8 @@
   {#each shots as shot (shot.src)}
     <a href={shot.src}>
       <img
-        class="phone"
+        class="phone preview"
+        style="--small: url('{shot.small}')"
         src={shot.src}
         alt={shot.alt}
         width={shot.width ?? 540}

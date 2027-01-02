@@ -108,7 +108,9 @@ them to suit it. No fonts or files are loaded from other companies' servers.
 - **The CSS keeps only the Bootstrap helpers the pages use.** A new kind of helper (for example
   `rounded`) needs its name added to the `$utilities` list in `src/app.scss`.
 - **A picture shows a grey box with a light band sweeping across it until it has arrived**, then the grey turns into
-  the picture. The floating characters only fade in. The small script in `src/app.html` marks each arrived picture. It is
+  the picture. The video cover and screenshots show a
+  small `-small.jpg` copy first (a quarter of the size or less), so a new one needs that copy too.
+  The floating characters only fade in. The small script in `src/app.html` marks each arrived picture. It is
   written into the page, so that it listens before the first picture arrives. With reduced
   motion, the box stays still. Give a new picture `decoding="async"`, and `loading="lazy"` if it
   is far down the page.

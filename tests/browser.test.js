@@ -178,3 +178,47 @@ test('a picture shows a loading animation until it has arrived', { timeout: 6000
   const arrivedLook = await evaluate(look);
   assert.deepEqual([waitingLook, arrivedLook], [[false, 'loading'], [true, 'appear']]);
 });
+
+test('the video shows a small cover until the full one has arrived', { timeout: 60000 }, async () => {
+  await send('Emulation.setDeviceMetricsOverride', { width: 360, height: 800, deviceScaleFactor: 1, mobile: true });
+  await send('Network.enable');
+  await send('Network.setCacheDisabled', { cacheDisabled: true });
+  let release;
+  held.set('/games/coming-through-gameplay.jpg', new Promise((done) => (release = done)));
+  const cover = (file) => `new Promise((done) => {
+    const video = document.querySelector('video');
+    const check = () => video.poster.endsWith('${file}') && (done(true), true);
+    if (!check()) new MutationObserver(check).observe(video, { attributes: true });
+    setTimeout(() => done(video.poster), 5000);
+  })`;
+  const content = new Promise((done) => (parsed = done));
+  await send('Page.navigate', { url: `${origin}/games/coming-through` });
+  await content;
+  const small = await evaluate(cover('/coming-through-gameplay-small.jpg'));
+  release();
+  held.clear();
+  const full = await evaluate(cover('/coming-through-gameplay.jpg'));
+  assert.deepEqual([small, full], [true, true]);
+});
+
+test('a screenshot shows its small copy until the full one has arrived', { timeout: 60000 }, async () => {
+  await send('Network.enable');
+  await send('Network.setCacheDisabled', { cacheDisabled: true });
+  let release;
+  held.set('/games/coming-through-screenshots/1-santa.png', new Promise((done) => (release = done)));
+  const look = `(() => {
+    const picture = document.querySelector('img.phone');
+    return [picture.classList.contains('in'), getComputedStyle(picture).backgroundImage.includes('1-santa-small.jpg')];
+  })()`;
+  const content = new Promise((done) => (parsed = done));
+  const load = new Promise((done) => (loaded = done));
+  await send('Page.navigate', { url: `${origin}/games/coming-through` });
+  await content;
+  const waitingLook = await evaluate(look);
+  release();
+  held.clear();
+  await load;
+  await evaluate(`document.querySelector('img.phone').decode().then(() => new Promise((done) => setTimeout(done, 100)))`);
+  const arrivedLook = await evaluate(look);
+  assert.deepEqual([waitingLook, arrivedLook], [[false, true], [true, false]]);
+});

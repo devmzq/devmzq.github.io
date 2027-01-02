@@ -1,8 +1,9 @@
-const shot = (file, alt) => ({ src: `/games/coming-through-screenshots/${file}.png`, alt });
+const picture = (path, alt) => ({ src: `${path}.png`, small: `${path}-small.jpg`, alt });
+
+const shot = (file, alt) => picture(`/games/coming-through-screenshots/${file}`, alt);
 
 const wide = (file, alt, width, height) => ({
-  src: `/games/coming-through-wide-shots/${file}.png`,
-  alt,
+  ...picture(`/games/coming-through-wide-shots/${file}`, alt),
   width,
   height
 });
@@ -31,10 +32,12 @@ export const apps = [
       mp4: '/games/coming-through-gameplay.mp4',
       webm: '/games/coming-through-gameplay.webm',
       poster: '/games/coming-through-gameplay.jpg',
+      smallPoster: '/games/coming-through-gameplay-small.jpg',
       wide: {
         mp4: '/games/coming-through-wide.mp4',
         webm: '/games/coming-through-wide.webm',
-        poster: '/games/coming-through-wide.jpg'
+        poster: '/games/coming-through-wide.jpg',
+        smallPoster: '/games/coming-through-wide-small.jpg'
       }
     },
     cast: ['santa-sleigh', 'dog', 'gingerbread', 'helicopter', 'dragon', 'snowman'].map(

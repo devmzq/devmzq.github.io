@@ -16,6 +16,8 @@
   <video
     data-poster={app.video.poster}
     data-wide-poster={app.video.wide?.poster}
+    data-small-poster={app.video.smallPoster}
+    data-wide-small-poster={app.video.wide?.smallPoster}
     autoplay
     muted
     loop

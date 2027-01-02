@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { build, fileFor, pages, root } from './files.js';
@@ -12,7 +12,7 @@ const byAddress = new Map(pages.map((page) => [page.address, page.html]));
 test('every link, anchor, picture, video and script exists', () => {
   const missing = [];
   for (const { address, html } of pages) {
-    const values = [...html.matchAll(/\s(?:href|src|poster|data-poster|data-wide-poster)="([^"]*)"/g)];
+    const values = [...html.matchAll(/\s(?:href|src|poster|data-poster|data-wide-poster|data-small-poster|data-wide-small-poster)="([^"]*)"/g)];
     for (const [, value] of values) {
       const url = new URL(value.replaceAll('&amp;', '&'), origin + address);
       if (url.origin !== origin) continue;
@@ -136,4 +136,15 @@ test('the video picture is fetched early, in the size the screen needs', () => {
       address
     );
   }
+});
+
+test('every screenshot has a much smaller copy to show first', () => {
+  const pictures = tags(byAddress.get('/games/coming-through'), 'img').filter((tag) => /class="phone\b/.test(tag));
+  assert.ok(pictures.length > 0);
+  const wrong = pictures.filter((tag) => {
+    const small = tag.match(/--small: url\('?([^')]+)'?\)/)?.[1];
+    if (!small || !fileFor(small)) return true;
+    return statSync(fileFor(small)).size >= statSync(fileFor(attribute(tag, 'src'))).size / 2;
+  });
+  assert.deepEqual(wrong, []);
 });

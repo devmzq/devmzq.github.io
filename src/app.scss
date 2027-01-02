@@ -546,8 +546,10 @@ p {
   }
 }
 
-.js img.phone:not(.in) {
-  border-color: transparent;
+.js img.preview:not(.in, .cast img) {
+  background-image: var(--small);
+  background-size: 100% 100%;
+  animation: none;
 }
 
 .js .cast img:not(.in) {
@@ -578,11 +580,21 @@ p {
   .js img.in:not(.cast img) {
     animation: appear 0.7s ease-out;
   }
+
+  .js img.preview.in:not(.cast img) {
+    animation: sharpen 0.5s ease-out;
+  }
 }
 
 @keyframes appear {
   from {
     filter: contrast(0) brightness(var(--tone));
+  }
+}
+
+@keyframes sharpen {
+  from {
+    filter: blur(0.3rem);
   }
 }
 
