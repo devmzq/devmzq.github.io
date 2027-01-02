@@ -10,8 +10,8 @@
   {/if}
   {#if app.cast}
     <div class="cast" aria-hidden="true">
-      {#each app.cast as src (src)}
-        <img {src} alt="" decoding="async" />
+      {#each app.cast as character (character.src)}
+        <img {...character} alt="" decoding="async" />
       {/each}
     </div>
   {/if}

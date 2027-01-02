@@ -41,7 +41,11 @@ export const apps = [
       }
     },
     cast: ['santa-sleigh', 'dog', 'gingerbread', 'helicopter', 'dragon', 'snowman'].map(
-      (name) => `/games/coming-through-art/${name}.png`
+      (name) => ({
+        src: `/games/coming-through-art/${name}.png`,
+        width: name === 'santa-sleigh' ? 640 : 256,
+        height: name === 'santa-sleigh' ? 320 : 256
+      })
     ),
     galleries: [
       {
