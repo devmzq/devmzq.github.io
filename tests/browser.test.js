@@ -244,4 +244,18 @@ test('a late floating character fades in instead of popping up', { timeout: 6000
   held.clear();
   const arrived = await opacity;
   assert.ok(arrived < 0.5, `opacity on arrival was ${arrived}`);
+  const jump = await evaluate(`(() => {
+    const character = document.querySelector('.cast img');
+    const at = (time) => {
+      for (const animation of character.getAnimations()) {
+        animation.pause();
+        animation.currentTime = time;
+      }
+      const { x, y, width } = character.getBoundingClientRect();
+      return [x, y, width];
+    };
+    const before = at(799);
+    return Math.max(...at(801).map((value, i) => Math.abs(value - before[i])));
+  })()`);
+  assert.ok(jump < 0.5, `the character jumped ${jump}px when it started to move`);
 });

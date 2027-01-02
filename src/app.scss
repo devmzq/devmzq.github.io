@@ -300,8 +300,8 @@ p {
       animation:
         fade 0.8s ease-out var(--wait) backwards,
         hover var(--rise-time) cubic-bezier(0.37, 0, 0.63, 1) calc(var(--wait) + 0.8s) infinite alternate backwards,
-        drift var(--drift-time) cubic-bezier(0.37, 0, 0.63, 1) calc(var(--wait) + 0.8s) infinite alternate,
-        lean var(--lean-time) cubic-bezier(0.37, 0, 0.63, 1) calc(var(--wait) + 0.8s) infinite alternate;
+        drift var(--drift-time) cubic-bezier(0.37, 0, 0.63, 1) calc(var(--wait) + 0.8s) infinite alternate backwards,
+        lean var(--lean-time) cubic-bezier(0.37, 0, 0.63, 1) calc(var(--wait) + 0.8s) infinite alternate backwards;
     }
 
     img:nth-child(even) {
