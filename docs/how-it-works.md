@@ -110,6 +110,7 @@ them to suit it. No fonts or files are loaded from other companies' servers.
 - **A picture shows a grey box with a light band sweeping across it until it has arrived**, then the grey turns into
   the picture. The video cover and screenshots show a
   small `-small.jpg` copy first (a quarter of the size or less), so a new one needs that copy too.
+  The band keeps sweeping over the small copy until the full picture is there.
   The floating characters only fade in, starting when each one arrives. The small script in `src/app.html` marks each arrived picture. It is
   written into the page, so that it listens before the first picture arrives. With reduced
   motion, the box stays still. Give a new picture `decoding="async"`, and `loading="lazy"` if it
