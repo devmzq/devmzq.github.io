@@ -11,7 +11,15 @@
     <script>
       document.documentElement.classList.add('js');
       for (const type of ['load', 'error'])
-        document.addEventListener(type, (e) => e.target.tagName === 'IMG' && e.target.classList.add('in'), true);
+        document.addEventListener(
+          type,
+          ({ target }) => {
+            if (target.tagName !== 'IMG') return;
+            const show = () => target.classList.add('in');
+            target.decode().then(show, show);
+          },
+          true
+        );
     </script>
     %sveltekit.head%
     <script src="%sveltekit.assets%/cast.js" defer></script>

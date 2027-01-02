@@ -39,6 +39,7 @@ $utilities: map-get-multiple($utilities, (
   --bs-link-color-rgb: 166, 71, 42;
   --bs-link-hover-color-rgb: 126, 52, 30;
   --surface: #f1efe9;
+  --tone: 1.75;
   --sweep: rgba(255, 255, 255, 0.7);
   --serif: 'Newsreader Variable', ui-serif, Georgia, serif;
 }
@@ -56,6 +57,7 @@ $utilities: map-get-multiple($utilities, (
     --bs-link-color-rgb: 229, 151, 122;
     --bs-link-hover-color-rgb: 240, 180, 158;
     --surface: #242320;
+    --tone: 0.45;
     --sweep: rgba(255, 255, 255, 0.08);
   }
 }
@@ -296,7 +298,7 @@ p {
       --lean-time: 3.9s;
       will-change: transform, translate, rotate;
       animation:
-        appear 0.8s ease-out var(--wait) backwards,
+        fade 0.8s ease-out var(--wait) backwards,
         hover var(--rise-time) cubic-bezier(0.37, 0, 0.63, 1) calc(var(--wait) + 0.8s) infinite alternate backwards,
         drift var(--drift-time) cubic-bezier(0.37, 0, 0.63, 1) calc(var(--wait) + 0.8s) infinite alternate,
         lean var(--lean-time) cubic-bezier(0.37, 0, 0.63, 1) calc(var(--wait) + 0.8s) infinite alternate;
@@ -318,11 +320,11 @@ p {
 
 @media (prefers-reduced-motion: no-preference) {
   .backdrop video {
-    animation: appear 1s ease-out backwards;
+    animation: appear 0.7s ease-out backwards;
   }
 }
 
-@keyframes appear {
+@keyframes fade {
   from {
     opacity: 0;
   }
@@ -544,6 +546,10 @@ p {
   }
 }
 
+.js img.phone:not(.in) {
+  border-color: transparent;
+}
+
 .js .cast img:not(.in) {
   opacity: 0;
 }
@@ -552,6 +558,7 @@ p {
 .stage video {
   --placeholder: rgba(255, 255, 255, 0.18);
   --shine: rgba(255, 255, 255, 0.16);
+  --tone: 0.6;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -569,7 +576,13 @@ p {
   }
 
   .js img.in:not(.cast img) {
-    animation: appear 0.3s ease-out;
+    animation: appear 0.7s ease-out;
+  }
+}
+
+@keyframes appear {
+  from {
+    filter: contrast(0) brightness(var(--tone));
   }
 }
 
