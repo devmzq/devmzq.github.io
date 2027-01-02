@@ -20,7 +20,7 @@
   <Stage app={featured}>
     <h2 id="featured-heading" class="mb-4">
       {#if featured.logo}
-        <img class="img-fluid pixelated" src={featured.logo} alt={featured.title} width="260" height="173" />
+        <img class="img-fluid pixelated" src={featured.logo} alt={featured.title} width="260" height="173" decoding="async" fetchpriority="high" />
       {:else}
         {featured.title}
       {/if}
@@ -42,7 +42,7 @@
       {#each others as app (app.slug)}
         <li>
           <article class="d-flex gap-3 py-4 h-100 rule">
-            <img class="icon" src={app.icon} alt="" width="64" height="64" />
+            <img class="icon" src={app.icon} alt="" width="64" height="64" loading="lazy" decoding="async" />
             <div>
               <h3 class="h4 mb-1">
                 {#if app.screenshots}

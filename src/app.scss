@@ -532,10 +532,46 @@ p {
   }
 }
 
-.js img {
-  transition: opacity 0.2s;
+.js img:not(.in, .cast img) {
+  color: transparent;
+  object-position: -200vw 0;
+  background-color: var(--placeholder, var(--surface));
 
-  &:not(.in) {
-    opacity: 0;
+  &:not(.icon, .phone) {
+    border-radius: 0.75rem;
+  }
+}
+
+.js .cast img:not(.in) {
+  opacity: 0;
+}
+
+.stage img {
+  --placeholder: rgba(255, 255, 255, 0.14);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js img:not(.in, .cast img) {
+    animation: loading 0.9s ease-in-out infinite alternate;
+  }
+
+  .js img.in:not(.cast img) {
+    animation: appear 0.3s ease-out;
+  }
+
+  .backdrop.loading video {
+    animation: waiting 0.9s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes loading {
+  to {
+    opacity: 0.4;
+  }
+}
+
+@keyframes waiting {
+  to {
+    background-color: #3d2a66;
   }
 }

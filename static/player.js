@@ -12,7 +12,11 @@ for (const player of document.querySelectorAll('[data-player]')) {
   video.poster = wide ? video.dataset.widePoster : video.dataset.poster;
 
   const still = new Image();
-  const show = () => (button.hidden = false);
+  const show = () => {
+    player.classList.remove('loading');
+    button.hidden = false;
+  };
+  player.classList.add('loading');
   still.onload = still.onerror = show;
   still.src = video.poster;
   video.addEventListener('playing', show);

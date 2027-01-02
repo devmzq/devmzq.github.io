@@ -4,6 +4,12 @@
 
 <svelte:head>
   <script src="/player.js" defer></script>
+  {#if app.video.wide}
+    <link rel="preload" as="image" href={app.video.poster} media="(max-width: 767.98px)" />
+    <link rel="preload" as="image" href={app.video.wide.poster} media="(min-width: 768px)" />
+  {:else}
+    <link rel="preload" as="image" href={app.video.poster} />
+  {/if}
 </svelte:head>
 
 <div class="backdrop" data-player>

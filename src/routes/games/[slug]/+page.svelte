@@ -34,7 +34,7 @@
   <Stage {app}>
     <h1 class="title mb-4">
       {#if app.logo}
-        <img class="img-fluid pixelated" src={app.logo} alt={app.title} width="300" height="200" />
+        <img class="img-fluid pixelated" src={app.logo} alt={app.title} width="300" height="200" decoding="async" fetchpriority="high" />
       {:else}
         {app.title}
       {/if}

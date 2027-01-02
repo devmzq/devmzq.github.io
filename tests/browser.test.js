@@ -25,7 +25,8 @@ const shots = join(root, 'screenshots');
 const profile = mkdtempSync(join(tmpdir(), 'site-check-'));
 const waiting = new Map();
 const problems = [];
-let server, chrome, socket, origin, session, loaded;
+const held = new Map();
+let server, chrome, socket, origin, session, loaded, parsed;
 let lastId = 0;
 
 const send = (method, params = {}, sessionId = session) =>
@@ -43,6 +44,7 @@ const receive = ({ data }) => {
     return error ? call.failed(new Error(error.message)) : call.done(result);
   }
   if (method === 'Page.loadEventFired') loaded?.();
+  if (method === 'Page.domContentEventFired') parsed?.();
   if (method === 'Runtime.exceptionThrown') problems.push(params.exceptionDetails.exception?.description);
   if (method === 'Runtime.consoleAPICalled' && params.type === 'error')
     problems.push(params.args.map((arg) => arg.value ?? arg.description).join(' '));
@@ -51,8 +53,10 @@ const receive = ({ data }) => {
 };
 
 before(async () => {
-  server = createServer((request, response) => {
-    const file = fileFor(new URL(request.url, 'http://local').pathname);
+  server = createServer(async (request, response) => {
+    const path = new URL(request.url, 'http://local').pathname;
+    await held.get(path);
+    const file = fileFor(path);
     if (!file) return response.writeHead(404).end();
     response.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' });
     createReadStream(file).pipe(response);
@@ -149,4 +153,28 @@ test('the video does not start by itself when data saving is on', { timeout: 600
   );
   await send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
   assert.deepEqual({ autoplay, paused }, { autoplay: false, paused: true });
+});
+
+test('a picture shows a loading animation until it has arrived', { timeout: 60000 }, async () => {
+  await send('Emulation.setEmulatedMedia', {
+    features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }]
+  });
+  await send('Network.enable');
+  await send('Network.setCacheDisabled', { cacheDisabled: true });
+  let release;
+  held.set('/games/coming-through-logo.png', new Promise((done) => (release = done)));
+  const look = `(() => {
+    const picture = document.querySelector('h2 img');
+    return [picture.classList.contains('in'), getComputedStyle(picture).animationName];
+  })()`;
+  const content = new Promise((done) => (parsed = done));
+  const load = new Promise((done) => (loaded = done));
+  await send('Page.navigate', { url: `${origin}/` });
+  await content;
+  const waitingLook = await evaluate(look);
+  release();
+  held.clear();
+  await load;
+  const arrivedLook = await evaluate(look);
+  assert.deepEqual([waitingLook, arrivedLook], [[false, 'loading'], [true, 'appear']]);
 });

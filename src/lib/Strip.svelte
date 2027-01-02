@@ -12,6 +12,7 @@
         width={shot.width ?? 540}
         height={shot.height ?? 960}
         loading="lazy"
+        decoding="async"
       />
     </a>
   {/each}

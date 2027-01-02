@@ -109,3 +109,31 @@ test('the game page shows screenshots first, in strips that open the full pictur
   assert.equal(shots.length, 18);
   for (const [, href, image] of shots) assert.equal(href, attribute(image, 'src'));
 });
+
+test('pictures decode off the main thread, and those further down load late', () => {
+  const wrong = [];
+  for (const { address, html } of pages)
+    for (const tag of tags(html, 'img'))
+      if (attribute(tag, 'decoding') !== 'async') wrong.push(`${address}: ${tag}`);
+  const late = [
+    ...tags(byAddress.get('/'), 'img').filter((tag) => attribute(tag, 'width') === '64'),
+    ...tags(byAddress.get('/games/coming-through'), 'img').filter((tag) => tag.includes('class="phone'))
+  ];
+  assert.ok(late.length >= 22);
+  wrong.push(...late.filter((tag) => attribute(tag, 'loading') !== 'lazy'));
+  assert.deepEqual(wrong, []);
+});
+
+test('the video picture is fetched early, in the size the screen needs', () => {
+  for (const address of ['/', '/games/coming-through']) {
+    const preloads = tags(byAddress.get(address), 'link').filter((tag) => attribute(tag, 'as') === 'image');
+    assert.deepEqual(
+      preloads.map((tag) => [attribute(tag, 'href'), attribute(tag, 'media')]),
+      [
+        ['/games/coming-through-gameplay.jpg', '(max-width: 767.98px)'],
+        ['/games/coming-through-wide.jpg', '(min-width: 768px)']
+      ],
+      address
+    );
+  }
+});

@@ -9,6 +9,7 @@
       alt="Get {app.title} on Google Play"
       width="646"
       height="250"
+      decoding="async"
     />
   </a>
 {:else}
