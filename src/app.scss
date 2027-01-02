@@ -535,7 +535,7 @@ p {
 .js img:not(.in, .cast img) {
   color: transparent;
   object-position: -200vw 0;
-  background-color: var(--placeholder, var(--surface));
+  background-color: var(--placeholder, color-mix(in srgb, var(--bs-body-color) 18%, transparent));
 
   &:not(.icon, .phone) {
     border-radius: 0.75rem;
@@ -547,7 +547,7 @@ p {
 }
 
 .stage img {
-  --placeholder: rgba(255, 255, 255, 0.14);
+  --placeholder: rgba(255, 255, 255, 0.28);
 }
 
 @media (prefers-reduced-motion: no-preference) {
