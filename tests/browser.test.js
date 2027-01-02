@@ -182,9 +182,14 @@ test('a picture shows a loading animation until it has arrived', { timeout: 6000
 test('the video shows a small cover until the full one has arrived', { timeout: 60000 }, async () => {
   await send('Emulation.setDeviceMetricsOverride', { width: 360, height: 800, deviceScaleFactor: 1, mobile: true });
   await send('Network.enable');
+  await send('Emulation.setEmulatedMedia', {
+    features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }]
+  });
   await send('Network.setCacheDisabled', { cacheDisabled: true });
   let release;
-  held.set('/games/coming-through-gameplay.jpg', new Promise((done) => (release = done)));
+  const wait = new Promise((done) => (release = done));
+  for (const type of ['jpg', 'webm', 'mp4']) held.set(`/games/coming-through-gameplay.${type}`, wait);
+  const shimmer = `getComputedStyle(document.querySelector('.backdrop'), '::after').animationName`;
   const cover = (file) => `new Promise((done) => {
     const video = document.querySelector('video');
     const check = () => video.poster.endsWith('${file}') && (done(true), true);
@@ -195,10 +200,12 @@ test('the video shows a small cover until the full one has arrived', { timeout: 
   await send('Page.navigate', { url: `${origin}/games/coming-through` });
   await content;
   const small = await evaluate(cover('/coming-through-gameplay-small.jpg'));
+  const waitingShimmer = await evaluate(shimmer);
   release();
   held.clear();
   const full = await evaluate(cover('/coming-through-gameplay.jpg'));
   assert.deepEqual([small, full], [true, true]);
+  assert.deepEqual([waitingShimmer, await evaluate(shimmer)], ['loading', 'none']);
 });
 
 test('a screenshot shows its small copy until the full one has arrived', { timeout: 60000 }, async () => {
@@ -208,7 +215,8 @@ test('a screenshot shows its small copy until the full one has arrived', { timeo
   held.set('/games/coming-through-screenshots/1-santa.png', new Promise((done) => (release = done)));
   const look = `(() => {
     const picture = document.querySelector('img.phone');
-    return [picture.classList.contains('in'), getComputedStyle(picture).backgroundImage.includes('1-santa-small.jpg')];
+    const { backgroundImage, animationName } = getComputedStyle(picture);
+    return [picture.classList.contains('in'), backgroundImage.includes('1-santa-small.jpg'), animationName];
   })()`;
   const content = new Promise((done) => (parsed = done));
   const load = new Promise((done) => (loaded = done));
@@ -220,7 +228,7 @@ test('a screenshot shows its small copy until the full one has arrived', { timeo
   await load;
   await evaluate(`document.querySelector('img.phone').decode().then(() => new Promise((done) => setTimeout(done, 100)))`);
   const arrivedLook = await evaluate(look);
-  assert.deepEqual([waitingLook, arrivedLook], [[false, true], [true, false]]);
+  assert.deepEqual([waitingLook, arrivedLook], [[false, true, 'loading'], [true, false, 'sharpen']]);
 });
 
 test('a late floating character fades in instead of popping up', { timeout: 60000 }, async () => {

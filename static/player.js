@@ -19,6 +19,10 @@ for (const player of document.querySelectorAll('[data-player]')) {
     player.classList.remove('loading');
     button.hidden = false;
   };
+  const showSmall = () => {
+    video.poster = smallPoster;
+    button.hidden = false;
+  };
   player.classList.add('loading');
   const showFull = () => {
     sharp = true;
@@ -27,8 +31,7 @@ for (const player of document.querySelectorAll('[data-player]')) {
   };
   first.onload = () => {
     if (sharp) return;
-    video.poster = smallPoster;
-    show();
+    showSmall();
   };
   still.onload = () => still.decode().then(showFull, showFull);
   still.onerror = showFull;
