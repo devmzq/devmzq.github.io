@@ -107,7 +107,7 @@ them to suit it. No fonts or files are loaded from other companies' servers.
 - **A missing Bootstrap style** usually means its part is not listed in `src/app.scss`.
 - **The CSS keeps only the Bootstrap helpers the pages use.** A new kind of helper (for example
   `rounded`) needs its name added to the `$utilities` list in `src/app.scss`.
-- **A picture shows a soft pulsing box until it has arrived**, then fades in. The floating
+- **A picture shows a grey box with a light band sweeping across it until it has arrived**, then fades in. The floating
   characters only fade in. The small script in `src/app.html` marks each arrived picture. It is
   written into the page, so that it listens before the first picture arrives. With reduced
   motion, the box stays still. Give a new picture `decoding="async"`, and `loading="lazy"` if it

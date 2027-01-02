@@ -12,7 +12,7 @@
   {/if}
 </svelte:head>
 
-<div class="backdrop" data-player>
+<div class="backdrop loading" data-player>
   <video
     data-poster={app.video.poster}
     data-wide-poster={app.video.wide?.poster}
