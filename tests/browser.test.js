@@ -222,3 +222,26 @@ test('a screenshot shows its small copy until the full one has arrived', { timeo
   const arrivedLook = await evaluate(look);
   assert.deepEqual([waitingLook, arrivedLook], [[false, true], [true, false]]);
 });
+
+test('a late floating character fades in instead of popping up', { timeout: 60000 }, async () => {
+  await send('Emulation.setEmulatedMedia', {
+    features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }]
+  });
+  await send('Network.enable');
+  await send('Network.setCacheDisabled', { cacheDisabled: true });
+  let release;
+  held.set('/games/coming-through-art/santa-sleigh.png', new Promise((done) => (release = done)));
+  const content = new Promise((done) => (parsed = done));
+  await send('Page.navigate', { url: `${origin}/` });
+  await content;
+  const opacity = evaluate(`new Promise((done) => {
+    const character = document.querySelector('.cast img');
+    const check = () => character.classList.contains('in') && (done(Number(getComputedStyle(character).opacity)), true);
+    if (!check()) new MutationObserver(check).observe(character, { attributes: true });
+  })`);
+  await new Promise((done) => setTimeout(done, 1500));
+  release();
+  held.clear();
+  const arrived = await opacity;
+  assert.ok(arrived < 0.5, `opacity on arrival was ${arrived}`);
+});
