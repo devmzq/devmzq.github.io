@@ -16,17 +16,18 @@ export const faqs = [
   },
   {
     question: 'Where is my progress in Coming Through saved?',
-    answer: 'On your device. You do not need to create an account with us.'
+    answer:
+      'On your device. From version 1.1, also in your Google account if you are signed in to Google Play Games. You do not need to create an account with us.'
   },
   {
     question: 'What happens if I uninstall Coming Through?',
     answer:
-      'Your progress is removed from the device. It may come back if your device’s own backup restores it.'
+      'Your progress is removed from the device. From version 1.1, it comes back from Google Play Games if you were signed in. Otherwise it may come back if your device’s own backup restores it.'
   },
   {
     question: 'What data does Coming Through collect?',
     answer:
-      'We run no servers of our own. The game shows ads using Google AdMob, which collects data from your device. The privacy policy has the details.'
+      'We run no servers of our own. The game shows ads using Google AdMob, which collects data from your device, and from version 1.1 uses Google Play Games for sign-in, leaderboards and cloud save. The privacy policy has the details.'
   },
   {
     question: 'How do I report a bug?',

@@ -26,7 +26,10 @@ export const apps = [
       'Three modes: Adventure, Classic and Copter',
       'Over 30 characters to unlock with coins',
       'Daily missions',
-      'Play in portrait or landscape on your phone'
+      'Play in portrait or landscape on your phone',
+      'Leaderboards and cloud save with Google Play Games, from version 1.1',
+      'Share a run as a video, GIF or picture, from version 1.1',
+      'Music, and 8 languages, from version 1.1'
     ],
     video: {
       mp4: '/games/coming-through-gameplay.mp4',
