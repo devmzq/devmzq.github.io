@@ -100,8 +100,8 @@ them to suit it. No fonts or files are loaded from other companies' servers.
 - **Everything on the site is public**, including the name, address and phone number in the
   terms page. It also stays in the Git history.
 - **The pages are plain HTML** with two small scripts. `static/player.js` runs the pause button
-  on gameplay videos; without it, visitors get the browser's own controls, and it does not
-  start the video for visitors who have data saving on. `static/cast.js` gives
+  on gameplay videos and stops the video for visitors who have data saving on. The videos have
+  no browser controls, so that none show while the page loads. `static/cast.js` gives
   each floating character its own random movement; without it, they float a fixed way.
 - **Dark mode is automatic.** It follows the visitor's device setting.
 - **A missing Bootstrap style** usually means its part is not listed in `src/app.scss`.

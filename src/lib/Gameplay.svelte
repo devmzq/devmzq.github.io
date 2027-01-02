@@ -22,7 +22,6 @@
     muted
     loop
     playsinline
-    controls
     preload="metadata"
     aria-label="{app.title} gameplay"
   >

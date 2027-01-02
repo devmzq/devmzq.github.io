@@ -39,7 +39,6 @@ for (const player of document.querySelectorAll('[data-player]')) {
   still.src = poster;
   video.addEventListener('playing', show);
 
-  video.controls = false;
   button.addEventListener('click', toggle);
   video.addEventListener('play', update);
   video.addEventListener('pause', update);

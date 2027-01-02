@@ -148,3 +148,9 @@ test('every screenshot has a much smaller copy to show first', () => {
   });
   assert.deepEqual(wrong, []);
 });
+
+test('no video shows the browser player controls while scripts are still loading', () => {
+  const videos = pages.flatMap(({ html }) => html.match(/<video[^>]*>/g) ?? []);
+  assert.ok(videos.length);
+  assert.deepEqual(videos.filter((video) => /\scontrols\b/.test(video)), []);
+});
